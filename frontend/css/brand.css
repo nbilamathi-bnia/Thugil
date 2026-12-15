@@ -1,0 +1,4 @@
+/* Brand reveal, scoped to entrance */
+.entrance-brand { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; opacity: 0; white-space: nowrap; }
+.entrance-brand .brand-name { margin: 0; font: 400 clamp(40px, 13vw, 180px) Italiana, Georgia, serif; letter-spacing: .14em; line-height: 1.05; }
+.entrance-brand .brand-tamil { font: 400 clamp(22px, 4vw, 48px) "Noto Serif Tamil", "Nirmala UI", serif; margin-top: .35em; line-height: 1.5; }

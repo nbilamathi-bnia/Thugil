@@ -1,0 +1,310 @@
+
+/* ========================================
+   THUGIL - Authentication Page
+======================================== */
+
+.auth-page {
+    --burgundy-dark: #4D1425;
+    --burgundy-light: #701F35;
+    --auth-ivory: #FFF5E6;
+    --auth-gold: #D4B483;
+
+    min-height: 100vh;
+    color: var(--auth-ivory);
+
+    background: radial-gradient(
+        ellipse at 25% 50%,
+        var(--burgundy-light),
+        var(--burgundy-dark) 75%
+    );
+}
+
+/* Landscape layout */
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* ========================================
+   LEFT SECTION
+======================================== */
+
+.heritage-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px;
+}
+
+/* Kolam */
+
+.kolam-container {
+    width: min(100%, 440px);
+}
+
+#kolam {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+#kolam-dots {
+    fill: var(--auth-ivory);
+}
+
+#kolam-lines {
+    fill: none;
+    stroke: var(--auth-ivory);
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Brand identity */
+
+.brand-identity {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.brand-identity .brand-name {
+    font-size: clamp(42px, 5vw, 72px);
+    color: var(--auth-ivory);
+    letter-spacing: 0.2em;
+    line-height: 1.2;
+}
+
+.brand-identity .brand-tamil {
+    color: var(--auth-gold);
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+/* ========================================
+   RIGHT SECTION
+======================================== */
+
+.auth-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 410px;
+}
+
+.auth-form[hidden] {
+    display: none;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--auth-gold);
+    margin-bottom: 16px;
+}
+
+.auth-form h2 {
+    font-family: var(--font-brand);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.auth-description {
+    color: #E1C7C9;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+/* Input fields */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: transparent;
+    border: 1px solid rgba(212, 180, 131, 0.45);
+    border-radius: 5px;
+
+    color: var(--auth-ivory);
+    font-size: 14px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #C4A3AD;
+    font-size: 12px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--auth-gold);
+    box-shadow: 0 0 0 3px rgba(212, 180, 131, 0.12);
+}
+
+/* Password visibility */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 70px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+    color: var(--auth-gold);
+    font-size: 12px;
+}
+
+/* Submit button */
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+
+    background: var(--auth-gold);
+    color: var(--burgundy-dark);
+
+    border: none;
+    border-radius: 5px;
+
+    font-weight: 600;
+    font-size: 14px;
+
+    margin-top: 10px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.auth-button:hover {
+    background: #E7CBA2;
+    transform: translateY(-2px);
+}
+
+.auth-button:active {
+    transform: translateY(0);
+}
+
+/* Login and registration switch */
+
+.form-switch {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #E1C7C9;
+}
+
+.form-switch button {
+    background: none;
+    border: none;
+    color: var(--auth-gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 13px;
+}
+
+#auth-message {
+    margin-top: 15px;
+    color: var(--auth-gold);
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-page :focus-visible {
+    outline-color: var(--auth-gold);
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+.fade-in {
+    animation: fadeIn 0.8s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .heritage-panel {
+        padding: 35px 25px;
+    }
+
+    .kolam-container {
+        max-width: 250px;
+    }
+
+    .brand-identity .brand-name {
+        font-size: 42px;
+    }
+
+    .brand-identity .brand-tamil {
+        font-size: 22px;
+    }
+
+    .auth-panel {
+        padding: 30px 25px 50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fade-in {
+        animation: none;
+    }
+
+    .auth-page * {
+        transition: none;
+    }
+}

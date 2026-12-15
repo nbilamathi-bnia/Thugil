@@ -1,0 +1,34 @@
+/* Sticky entrance and scroll runway */
+.entrance-page { margin: 0; background: radial-gradient(
+    ellipse at 50% 40%,
+    #fff8ee,
+    #efdbce
+); color: #593149; }
+.entrance-scroll { height: 260vh; }
+.entrance-hero { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #fff8ee, #efdbce); }
+#saree-canvas { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+.scroll-hint { position: absolute; bottom: 6%; width: 100%; text-align: center; font: 12px Arial, sans-serif; letter-spacing: .25em; }
+.entrance-page.no-webgl .entrance-scroll { height: 100vh; }
+.entrance-page.no-webgl .entrance-brand { opacity: 1; }
+.entrance-page.no-webgl .scroll-hint { display: none; }
+@media (prefers-reduced-motion: reduce) { .entrance-scroll { height: 100vh; } .entrance-brand { opacity: 1 !important; } #saree-canvas, .scroll-hint { display: none; } }
+
+/* ========================================
+   THUGIL - Continuous Background
+======================================== */
+
+.entrance-page {
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #fff8ee,
+        #efdbce
+    );
+
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100vh;
+}
+
+.entrance-hero {
+    background: transparent;
+}

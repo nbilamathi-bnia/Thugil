@@ -1,0 +1,661 @@
+
+/* ========================================
+   THUGIL - FOOTER COLOUR PALETTE
+======================================== */
+
+.closing-statement,
+.site-footer {
+    --footer-burgundy: #4D1425;
+    --footer-gold: #D4B483;
+    --footer-ivory: #FFF5E6;
+    --footer-plum: #593149;
+}
+
+
+/* ========================================
+   1. CLOSING HERITAGE STATEMENT
+======================================== */
+
+.closing-statement {
+    position: relative;
+
+    width: 100%;
+    padding: 75px 6% 65px;
+
+    background: transparent;
+
+    text-align: center;
+}
+
+.closing-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.closing-eyebrow {
+    display: block;
+
+    margin-bottom: 20px;
+
+    font-family: var(--font-body, sans-serif);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 4px;
+
+    color: #92734F;
+}
+
+.closing-content h2 {
+    font-family: var(--font-brand, "Italiana", serif);
+
+    font-size: clamp(34px, 4.5vw, 65px);
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: var(--footer-plum);
+
+    margin-bottom: 16px;
+}
+
+.closing-content p {
+    font-family: var(--font-body, sans-serif);
+    font-size: 14px;
+    font-weight: 300;
+
+    letter-spacing: 0.8px;
+
+    color: #795C60;
+}
+
+
+/* ========================================
+   2. DECORATIVE KOLAM-INSPIRED DIVIDER
+======================================== */
+
+.closing-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    max-width: 450px;
+    margin: 28px auto 0;
+
+    color: #B89B72;
+}
+
+.closing-decoration span {
+    flex: 1;
+    height: 1px;
+
+    background: currentColor;
+}
+
+.closing-decoration svg {
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   3. MAIN FOOTER
+======================================== */
+
+.site-footer {
+    position: relative;
+
+    width: 100%;
+
+    padding: 60px 7% 25px;
+
+    background: var(--footer-burgundy);
+    color: var(--footer-ivory);
+
+    overflow: hidden;
+}
+
+.footer-container {
+    position: relative;
+
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   4. FOOTER BRAND IDENTITY
+======================================== */
+
+.footer-brand {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.footer-logo {
+    font-family: var(--font-brand, "Italiana", serif);
+
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 400;
+
+    letter-spacing: 12px;
+    line-height: 1.1;
+
+    color: var(--footer-ivory);
+}
+
+.footer-tamil {
+    display: block;
+
+    font-family: var(--font-tamil, serif);
+
+    font-size: 27px;
+    font-weight: 400;
+
+    color: var(--footer-gold);
+
+    margin-top: 10px;
+}
+
+.footer-tagline {
+    font-family: var(--font-body, sans-serif);
+
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 3.5px;
+
+    color: var(--footer-gold);
+
+    margin-top: 15px;
+}
+
+
+/* ========================================
+   5. FOOTER NAVIGATION GRID
+======================================== */
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 45px;
+
+    padding-bottom: 45px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 13px;
+}
+
+.footer-column h3 {
+    font-family: var(--font-body, sans-serif);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--footer-gold);
+
+    margin-bottom: 8px;
+}
+
+.footer-column a,
+.footer-column p,
+.footer-pending {
+    font-family: var(--font-body, sans-serif);
+
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+
+    color: var(--footer-ivory);
+
+    text-decoration: none;
+}
+
+.footer-column .footer-description {
+    max-width: 230px;
+
+    font-size: 12px;
+
+    color: #E3C9BD;
+}
+
+
+/* ========================================
+   6. ANIMATED LINK UNDERLINE
+======================================== */
+
+.footer-column a {
+    position: relative;
+
+    transition: color 0.3s ease;
+}
+
+.footer-column a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -3px;
+
+    width: 100%;
+    height: 1px;
+
+    background: var(--footer-gold);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.4s ease;
+}
+
+.footer-column a:hover,
+.footer-column a:focus-visible {
+    color: var(--footer-gold);
+}
+
+.footer-column a:hover::after,
+.footer-column a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+
+/* ========================================
+   7. SOCIAL MEDIA ICONS
+======================================== */
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 8px;
+}
+
+.footer-social {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(212, 180, 131, 0.35);
+    border-radius: 50%;
+
+    color: var(--footer-gold);
+
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+.footer-social svg {
+    width: 17px;
+    height: 17px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.footer-social:hover {
+    transform: translateY(-4px);
+
+    background: var(--footer-gold);
+    color: var(--footer-burgundy);
+}
+
+
+/* ========================================
+   8. LEGAL LINKS AND BACK TO TOP
+======================================== */
+
+.footer-bottom {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 23px 0;
+
+    border-top: 1px solid rgba(212, 180, 131, 0.3);
+}
+
+.footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 25px;
+}
+
+.footer-legal .footer-pending {
+    font-size: 11px;
+    color: #E3C9BD;
+}
+
+.back-to-top {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 10px;
+
+    border: none;
+    background: transparent;
+
+    font-family: var(--font-body, sans-serif);
+    font-size: 12px;
+
+    color: var(--footer-gold);
+
+    cursor: pointer;
+}
+
+.back-to-top span {
+    font-size: 20px;
+
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover span {
+    transform: translateY(-5px);
+}
+
+.back-to-top:focus-visible,
+.footer-column a:focus-visible {
+    outline: 2px solid var(--footer-gold);
+    outline-offset: 5px;
+}
+
+
+/* ========================================
+   9. COPYRIGHT
+======================================== */
+
+.footer-copyright {
+    text-align: center;
+
+    padding-top: 15px;
+
+    font-family: var(--font-body, sans-serif);
+
+    font-size: 11px;
+    font-weight: 300;
+
+    line-height: 1.8;
+
+    color: #E3C9BD;
+}
+
+.footer-copyright p:last-child {
+    color: var(--footer-gold);
+
+    font-size: 10px;
+    letter-spacing: 0.8px;
+
+    margin-top: 5px;
+}
+
+
+/* ========================================
+   10. SCROLL DISSOLVE ANIMATIONS
+======================================== */
+
+.closing-statement.footer-ready .closing-content {
+    opacity: 0;
+
+    transform: translateY(25px);
+    filter: blur(5px);
+
+    transition:
+        opacity 1.6s ease,
+        transform 1.6s ease,
+        filter 1.6s ease;
+}
+
+.closing-statement.footer-ready.footer-visible
+.closing-content {
+    opacity: 1;
+
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.site-footer.footer-ready .footer-reveal {
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1.3s ease,
+        transform 1.3s ease;
+
+    transition-delay: var(--footer-delay, 0ms);
+}
+
+.site-footer.footer-ready .footer-reveal.footer-visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   11. DECORATIVE LINE DRAWING
+======================================== */
+
+.closing-statement.footer-ready
+.closing-decoration svg g > * {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+
+    transition: stroke-dashoffset 2.5s ease;
+}
+
+.closing-statement.footer-visible
+.closing-decoration svg g > * {
+    stroke-dashoffset: 0;
+}
+
+
+/* ========================================
+   12. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 40px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .closing-statement {
+        padding: 50px 6%;
+    }
+
+    .closing-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .closing-content p {
+        font-size: 12px;
+    }
+
+    .site-footer {
+        padding: 45px 7% 25px;
+    }
+
+    .footer-logo {
+        letter-spacing: 7px;
+    }
+
+    .footer-brand {
+        margin-bottom: 35px;
+    }
+
+    .footer-grid {
+        gap: 30px 20px;
+    }
+
+    .footer-column h3 {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .footer-column a,
+    .footer-column p,
+    .footer-pending {
+        font-size: 11px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-legal {
+        justify-content: center;
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ========================================
+   13. REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .closing-statement.footer-ready .closing-content,
+    .site-footer.footer-ready .footer-reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+
+    .closing-statement.footer-ready
+    .closing-decoration svg g > * {
+        stroke-dashoffset: 0;
+        transition: none;
+    }
+
+    .footer-social,
+    .back-to-top span,
+    .footer-column a::after {
+        transition: none;
+    }
+
+}
+/* ========================================
+   REPEATABLE FOOTER DISSOLVE
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .closing-statement.footer-ready:not(.footer-visible)
+    .closing-content {
+
+        transition-duration: 0.4s;
+        transition-delay: 0s;
+    }
+
+    .site-footer.footer-ready
+    .footer-reveal:not(.footer-visible) {
+
+        transition-duration: 0.4s;
+        transition-delay: 0s;
+    }
+
+    .closing-statement.footer-ready:not(.footer-visible)
+    .closing-decoration svg g > * {
+
+        transition-duration: 0s;
+    }
+}
+
+/* ========================================
+   THUGIL - ORIGINAL MINIATURE KOLAM
+======================================== */
+
+.closing-decoration #footer-kolam {
+    display: block;
+
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    overflow: visible;
+}
+
+#footer-kolam-dots {
+    fill: #B89B72;
+}
+
+#footer-kolam-lines {
+    fill: none;
+
+    stroke: #B89B72;
+    stroke-width: 5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Disable the previous floral animation */
+
+.closing-statement.footer-ready
+#footer-kolam g > * {
+
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+
+    transition: none;
+}
+
+/* Mobile size */
+
+@media (max-width: 600px) {
+
+    .closing-decoration #footer-kolam {
+        width: 48px;
+        height: 48px;
+    }
+}

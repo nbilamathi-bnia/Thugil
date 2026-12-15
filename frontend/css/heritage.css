@@ -1,0 +1,372 @@
+
+/* ========================================
+   THUGIL - Heritage and Legacy
+======================================== */
+
+.heritage-section {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+
+    color: #593149;
+
+    padding: 45px 6%;
+    overflow: hidden;
+}
+
+/* Landscape layout */
+
+.heritage-wrapper {
+    width: 100%;
+    max-width: 1440px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: clamp(30px, 7vw, 110px);
+}
+
+/* ========================================
+   LEFT SECTION - VIDEO
+======================================== */
+
+.heritage-media {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heritage-video-frame {
+    position: relative;
+
+    width: min(100%, 280px);
+    aspect-ratio: 9 / 16;
+
+    border-radius: 28px;
+    overflow: hidden;
+
+    background: #E8D9C5;
+
+    box-shadow:
+        0 20px 50px rgba(89, 49, 73, 0.12);
+}
+
+.heritage-video-frame video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.heritage-video-caption {
+    margin-top: 22px;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    color: #92734F;
+    text-align: center;
+}
+
+/* ========================================
+   RIGHT SECTION - STORYTELLING
+======================================== */
+
+.heritage-content {
+    max-width: 570px;
+}
+
+.heritage-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+
+    line-height: 1.8;
+    color: #92734F;
+
+    margin-bottom: 24px;
+}
+
+.heritage-heading {
+    font-family: var(--font-brand, "Italiana", serif);
+
+    font-size: clamp(42px, 4.5vw, 76px);
+    font-weight: 400;
+    line-height: 1.08;
+
+    color: #593149;
+}
+
+.heritage-heading span {
+    display: block;
+}
+
+.heritage-divider {
+    width: 65px;
+    height: 1px;
+
+    background: #B89B72;
+
+    margin: 28px 0;
+}
+
+.heritage-intro {
+    font-family: Georgia, serif;
+
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.6;
+
+    margin-bottom: 22px;
+}
+
+.heritage-paragraph {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.95;
+
+    color: #67545D;
+
+    margin-bottom: 18px;
+}
+
+.heritage-quote {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+
+    line-height: 1.6;
+
+    color: #593149;
+
+    margin-top: 28px;
+    margin-bottom: 30px;
+}
+
+/* Brand signature */
+
+.heritage-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.heritage-brand {
+    font-family: var(--font-brand, "Italiana", serif);
+
+    font-size: 30px;
+    letter-spacing: 6px;
+}
+
+.heritage-tagline {
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    color: #92734F;
+}
+
+/* ========================================
+   DISSOLVING VIDEO ANIMATION
+======================================== */
+
+.heritage-section.heritage-ready .heritage-media {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+    filter: blur(6px);
+
+    transition:
+        opacity 1.8s ease-in-out,
+        transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.8s ease-in-out;
+
+    transition-delay: 200ms;
+}
+
+.heritage-section.heritage-ready.heritage-visible .heritage-media {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+.heritage-section.heritage-visible .heritage-media {
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    filter: blur(0);
+}
+
+/* ========================================
+   STAGGERED TEXT ANIMATION
+======================================== */
+
+.heritage-section.heritage-ready
+.heritage-content > * {
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.heritage-section.heritage-visible
+.heritage-content > * {
+
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .heritage-section {
+        padding: 65px 7%;
+    }
+
+    .heritage-wrapper {
+    width: 100%;
+    max-width: 1000px;
+
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 40px;
+}
+
+    .heritage-video-frame {
+        width: min(100%, 320px);
+    }
+
+    .heritage-content {
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .heritage-heading {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .heritage-section {
+        padding: 50px 6%;
+    }
+
+    .heritage-heading {
+        font-size: 42px;
+    }
+
+    .heritage-video-frame {
+        border-radius: 22px;
+    }
+
+    .heritage-paragraph {
+        font-size: 13px;
+    }
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .heritage-section.heritage-ready .heritage-media,
+    .heritage-section.heritage-ready
+    .heritage-content > * {
+
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+}
+/* Compact heritage content */
+
+.heritage-eyebrow {
+    margin-bottom: 10px;
+}
+
+.heritage-heading {
+    font-size: clamp(36px, 3.5vw, 52px);
+    line-height: 1.05;
+}
+
+.heritage-divider {
+    margin: 12px 0;
+}
+
+.heritage-intro {
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.heritage-paragraph {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.heritage-quote {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.heritage-signature {
+    gap: 4px;
+}
+
+.heritage-video-caption {
+    margin-top: 10px;
+}
+
+/* ========================================
+   THUGIL - REPEATABLE HERITAGE DISSOLVE
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Reset video animation */
+
+    .heritage-section.heritage-ready:not(.heritage-visible)
+    .heritage-media {
+
+        transition-duration: 0s;
+        transition-delay: 0s;
+
+    }
+
+    /* Reset all legacy content animations */
+
+    .heritage-section.heritage-ready:not(.heritage-visible)
+    .heritage-content > * {
+
+        transition-duration: 0s;
+        transition-delay: 0s;
+
+    }
+
+}

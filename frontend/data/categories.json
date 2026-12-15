@@ -1,0 +1,63 @@
+
+[
+    {
+        "id": "kanjeevaram",
+        "name": "Kanjeevaram Silk",
+        "origin": "Tamil Nadu",
+        "image": "./assets/images/catalogue/kanjeevaram.webp"
+    },
+    {
+        "id": "banarasi",
+        "name": "Banarasi Silk",
+        "origin": "Uttar Pradesh",
+        "image": "./assets/images/catalogue/banarasi.webp"
+    },
+    {
+        "id": "mysore",
+        "name": "Mysore Silk",
+        "origin": "Karnataka",
+        "image": "./assets/images/catalogue/mysore.webp"
+    },
+    {
+        "id": "paithani",
+        "name": "Paithani",
+        "origin": "Maharashtra",
+        "image": "./assets/images/catalogue/paithani.webp"
+    },
+    {
+        "id": "chanderi",
+        "name": "Chanderi",
+        "origin": "Madhya Pradesh",
+        "image": "./assets/images/catalogue/chanderi.webp"
+    },
+    {
+        "id": "pochampally",
+        "name": "Pochampally Ikat",
+        "origin": "Telangana",
+        "image": "./assets/images/catalogue/pochampally.webp"
+    },
+    {
+        "id": "bandhani",
+        "name": "Bandhani",
+        "origin": "Gujarat & Rajasthan",
+        "image": "./assets/images/catalogue/bandhani.webp"
+    },
+    {
+        "id": "tant",
+        "name": "Tant",
+        "origin": "West Bengal",
+        "image": "./assets/images/catalogue/tant.webp"
+    },
+    {
+        "id": "kasavu",
+        "name": "Kasavu",
+        "origin": "Kerala",
+        "image": "./assets/images/catalogue/kasavu.webp"
+    },
+    {
+        "id": "kota-doria",
+        "name": "Kota Doria",
+        "origin": "Rajasthan",
+        "image": "./assets/images/catalogue/kota-doria.webp"
+    }
+]
