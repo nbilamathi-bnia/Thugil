@@ -1,0 +1,111 @@
+
+/* ========================================
+   THUGIL - REALISTIC SAREE EXPERIMENT
+======================================== */
+
+.preview-page {
+
+    margin: 0;
+
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #fff8ee,
+        #efdbce
+    );
+
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100vh;
+
+    color: #593149;
+
+}
+
+.preview-scroll {
+
+    height: 260vh;
+
+}
+
+.preview-hero {
+
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    background: transparent;
+
+}
+
+#preview-canvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+}
+
+.preview-hero .entrance-brand {
+
+    z-index: 1;
+
+}
+
+.preview-scroll-hint {
+
+    position: absolute;
+
+    bottom: 6%;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font: 12px Arial, sans-serif;
+
+    letter-spacing: 0.25em;
+
+    z-index: 3;
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .preview-scroll {
+
+        height: 100vh;
+
+    }
+
+    .preview-hero .entrance-brand {
+
+        opacity: 1 !important;
+
+    }
+
+    #preview-canvas,
+    .preview-scroll-hint {
+
+        display: none;
+
+    }
+
+}
