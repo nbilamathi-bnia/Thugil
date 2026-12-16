@@ -34,9 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const SCROLL_CONFIG = {
 
-        lerp: 0.070,
+        lerp: 0.10,
 
-        wheelMultiplier: 0.20,
+        wheelMultiplier: 0.80,
 
         touchMultiplier: 1,
 

@@ -1,0 +1,734 @@
+/* =========================================
+   NEW ARRIVALS — SECTION LAYOUT
+========================================= */
+
+.new-arrivals-section {
+    position: relative;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 60px 5% 80px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   TWO-COLUMN LAYOUT
+========================================= */
+
+.new-arrivals-wrapper {
+    width: 100%;
+    max-width: 1100px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+
+    align-items: center;
+    gap: clamp(30px, 5vw, 70px);
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   LEFT — VISUAL AREA
+========================================= */
+
+.new-arrivals-visual {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================================
+   IMAGE STAGE
+========================================= */
+
+.new-arrivals-stage {
+    position: relative;
+
+    width: 100%;
+    height: clamp(340px, 38vw, 480px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================
+   IMAGE STACK CONTAINER
+========================================= */
+
+.new-arrivals-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================================
+   RIGHT — CONTENT AREA
+========================================= */
+
+.new-arrivals-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+/* =========================================
+   NEW ARRIVALS — STACKED IMAGE CARDS
+========================================= */
+
+.new-arrivals-card {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: clamp(180px, 23vw, 300px);
+    max-width: 70%;
+    aspect-ratio: 3 / 4;
+
+    margin: 0;
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: #EFDBCE;
+
+    box-shadow:
+        0 12px 30px rgba(89, 49, 73, 0.12);
+
+    transform:
+        translate(-50%, -50%)
+        translateX(var(--card-offset, 0px))
+        scale(var(--card-scale, 1));
+
+    filter: blur(var(--card-blur, 0px));
+
+    opacity: var(--card-opacity, 1);
+
+    z-index: var(--card-z-index, 1);
+
+    transition:
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.2s ease,
+        opacity 1.2s ease,
+        box-shadow 1.2s ease;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   SAREE IMAGE
+========================================= */
+
+.new-arrivals-card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* =========================================
+   ACTIVE IMAGE CARD
+========================================= */
+
+.new-arrivals-card.is-active {
+    box-shadow:
+        0 18px 40px rgba(89, 49, 73, 0.18),
+        0 4px 12px rgba(89, 49, 73, 0.08);
+
+    pointer-events: auto;
+}
+/* =========================================
+   NEW ARRIVALS — EDITORIAL CONTENT
+========================================= */
+
+.new-arrivals-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 0 10px;
+}
+
+
+/* =========================================
+   COLLECTION EYEBROW
+========================================= */
+
+.new-arrivals-eyebrow {
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+
+    color: #B89B72;
+
+    margin: 0 0 12px;
+}
+
+
+/* =========================================
+   COLLECTION TITLE
+========================================= */
+
+.new-arrivals-collection-title {
+    font-family: "Italiana", serif;
+    font-size: clamp(36px, 3.5vw, 52px);
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    color: #593149;
+
+    margin: 0 0 18px;
+}
+
+
+/* =========================================
+   ANTIQUE GOLD DIVIDER
+========================================= */
+
+.new-arrivals-divider {
+    width: 48px;
+    height: 1px;
+
+    background: #B89B72;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   COLLECTION INTRODUCTION
+========================================= */
+
+.new-arrivals-intro {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: #593149;
+
+    margin: 0 0 16px;
+}
+
+
+/* =========================================
+   COLLECTION DESCRIPTION
+========================================= */
+
+.new-arrivals-description {
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    color: #67545D;
+
+    margin: 0 0 22px;
+}
+
+
+/* =========================================
+   COLLECTION SIGNATURE QUOTE
+========================================= */
+
+.new-arrivals-quote {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+
+    line-height: 1.5;
+
+    color: #593149;
+
+    border-left: 1px solid #B89B72;
+
+    padding-left: 16px;
+    margin: 0;
+}
+/* =========================================
+   NEW ARRIVALS — SLIDER CONTROLS
+========================================= */
+
+.new-arrivals-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    width: 100%;
+    margin-top: 18px;
+}
+
+
+/* =========================================
+   PREVIOUS AND NEXT BUTTONS
+========================================= */
+
+.new-arrivals-prev,
+.new-arrivals-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border: 1px solid #B89B72;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #593149;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.35s ease;
+}
+
+
+/* =========================================
+   BUTTON HOVER
+========================================= */
+
+.new-arrivals-prev:hover,
+.new-arrivals-next:hover {
+    background: #593149;
+    border-color: #593149;
+
+    color: #FFF8EE;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   BUTTON PRESS
+========================================= */
+
+.new-arrivals-prev:active,
+.new-arrivals-next:active {
+    transform: scale(0.94);
+}
+
+
+/* =========================================
+   COLLECTION INDICATOR CONTAINER
+========================================= */
+
+.new-arrivals-indicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+}
+
+
+/* =========================================
+   INDIVIDUAL COLLECTION INDICATOR
+========================================= */
+
+.new-arrivals-indicator {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 32px;
+
+    padding: 0;
+    border: none;
+
+    background: transparent;
+    cursor: pointer;
+}
+
+
+/* Visible indicator */
+
+.new-arrivals-indicator::after {
+    content: "";
+
+    display: block;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 10px;
+
+    background: #B89B72;
+    opacity: 0.55;
+
+    transition:
+        width 0.4s ease,
+        background 0.4s ease,
+        opacity 0.4s ease;
+}
+
+
+/* =========================================
+   ACTIVE COLLECTION INDICATOR
+========================================= */
+
+.new-arrivals-indicator.is-active::after {
+    width: 22px;
+
+    background: #593149;
+    opacity: 1;
+}
+
+
+/* =========================================
+   INDICATOR HOVER
+========================================= */
+
+.new-arrivals-indicator:hover::after {
+    opacity: 1;
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.new-arrivals-prev:focus-visible,
+.new-arrivals-next:focus-visible,
+.new-arrivals-indicator:focus-visible {
+    outline: 2px solid #593149;
+    outline-offset: 4px;
+}
+/* =========================================
+   NEW ARRIVALS — SCROLL REVEAL
+========================================= */
+
+.new-arrivals-section.new-arrivals-ready
+.new-arrivals-visual {
+    opacity: 0;
+
+    transform: translateY(25px) scale(0.96);
+
+    filter: blur(6px);
+
+    transition: none;
+}
+
+
+/* Visible visual area */
+
+.new-arrivals-section.new-arrivals-ready.is-visible
+.new-arrivals-visual {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+    filter: blur(0);
+
+    transition:
+        opacity 1.8s ease 0.2s,
+        transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+        filter 1.8s ease 0.2s;
+}
+
+
+/* =========================================
+   EDITORIAL CONTENT — INITIAL STATE
+========================================= */
+
+.new-arrivals-section.new-arrivals-ready
+.new-arrivals-content > * {
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition: none;
+}
+
+
+/* =========================================
+   EDITORIAL CONTENT — VISIBLE STATE
+========================================= */
+
+.new-arrivals-section.new-arrivals-ready.is-visible
+.new-arrivals-content > * {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+
+/* =========================================
+   COLLECTION CONTENT — DISSOLVE OUT
+========================================= */
+
+.new-arrivals-section.new-arrivals-ready.is-visible
+.new-arrivals-content.is-changing > * {
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+
+    transition-delay: 0ms;
+}
+/* =========================================
+   EDITORIAL CONTENT — STAGGERED REVEAL
+========================================= */
+
+.new-arrivals-eyebrow {
+    --reveal-delay: 300ms;
+}
+
+.new-arrivals-collection-title {
+    --reveal-delay: 440ms;
+}
+
+.new-arrivals-divider {
+    --reveal-delay: 580ms;
+}
+
+.new-arrivals-intro {
+    --reveal-delay: 720ms;
+}
+
+.new-arrivals-description {
+    --reveal-delay: 860ms;
+}
+
+.new-arrivals-quote {
+    --reveal-delay: 1000ms;
+}
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .new-arrivals-section.new-arrivals-ready
+    .new-arrivals-visual,
+
+    .new-arrivals-section.new-arrivals-ready
+    .new-arrivals-content > * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+    }
+
+    .new-arrivals-card,
+    .new-arrivals-prev,
+    .new-arrivals-next,
+    .new-arrivals-indicator::after {
+        transition: none !important;
+    }
+}
+/* =========================================
+   NEW ARRIVALS — TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .new-arrivals-section {
+        padding: 45px 6% 60px;
+    }
+
+    .new-arrivals-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+
+        max-width: 600px;
+        gap: 35px;
+    }
+
+    .new-arrivals-visual {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .new-arrivals-stage {
+        height: 420px;
+    }
+
+    .new-arrivals-card {
+        width: 270px;
+        max-width: 65%;
+    }
+
+    .new-arrivals-content {
+        max-width: 500px;
+
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+}
+
+
+/* =========================================
+   NEW ARRIVALS — MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .new-arrivals-section {
+        padding: 35px 5% 50px;
+    }
+
+    .new-arrivals-wrapper {
+        gap: 30px;
+    }
+
+    .new-arrivals-stage {
+        height: clamp(240px, 85vw, 360px);
+    }
+
+    .new-arrivals-card {
+        width: clamp(150px, 55vw, 230px);
+        max-width: 65%;
+
+        border-radius: 10px;
+    }
+
+    .new-arrivals-content {
+        padding: 0 8px;
+    }
+
+    .new-arrivals-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .new-arrivals-collection-title {
+        font-size: clamp(30px, 8vw, 38px);
+
+        margin-bottom: 14px;
+    }
+
+    .new-arrivals-intro {
+        font-size: 17px;
+    }
+
+    .new-arrivals-description {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .new-arrivals-quote {
+        font-size: 15px;
+    }
+
+    .new-arrivals-controls {
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .new-arrivals-prev,
+    .new-arrivals-next {
+        width: 44px;
+        height: 44px;
+
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .new-arrivals-indicators {
+        gap: 2px;
+    }
+
+    .new-arrivals-indicator {
+        width: 24px;
+        height: 44px;
+    }
+
+}
+
+
+/* =========================================
+   NEW ARRIVALS — TOUCH INTERACTION
+========================================= */
+
+.new-arrivals-stage {
+    touch-action: pan-y;
+    user-select: none;
+}
+
+/* =========================================
+   COLLECTION SWITCHING TRANSITION
+========================================= */
+
+.new-arrivals-content > * {
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.new-arrivals-content.is-changing > * {
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .new-arrivals-content > *,
+    .new-arrivals-content.is-changing > * {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}

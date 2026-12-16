@@ -37,6 +37,17 @@ body {
     color: var(--color-text);
     line-height: 1.6;
 }
+/* Main page background continuity */
+
+body.entrance-page {
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #FFF8EE,
+        #EFDBCE
+    );
+
+    background-attachment: fixed;
+}
 
 img {
     display: block;
@@ -94,7 +105,11 @@ button {
     inset: 0;
     z-index: 99999;
 
-    background: #FAF3E7;
+    background: radial-gradient(
+    ellipse at 50% 40%,
+    #FFF8EE,
+    #EFDBCE
+);
 
     opacity: 0;
     pointer-events: none;
@@ -133,6 +148,37 @@ body.page-leaving .auth-layout {
     .page-transition-overlay,
     .auth-layout {
         transition: none;
+    }
+
+}
+/* ========================================
+   INITIAL PAGE OVERLAY - SAFETY FALLBACK
+======================================== */
+
+#initial-page-overlay.page-entering {
+    animation: overlaySafetyReveal
+        1s ease-in-out 12s forwards;
+}
+
+@keyframes overlaySafetyReveal {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #initial-page-overlay {
+        display: none;
     }
 
 }

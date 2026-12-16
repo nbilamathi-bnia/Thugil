@@ -4,14 +4,12 @@
 <head>
 
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>THUGIL — Silk in motion</title>
 
     <!-- ========================================
-         THUGIL - STYLESHEETS
+         STYLESHEETS
     ========================================= -->
 
     <link rel="stylesheet" href="./css/global.css">
@@ -19,6 +17,7 @@
     <link rel="stylesheet" href="./css/brand.css">
     <link rel="stylesheet" href="./css/heritage.css">
     <link rel="stylesheet" href="./css/catalogue.css">
+    <link rel="stylesheet" href="./css/new-arrivals.css">
     <link rel="stylesheet" href="./css/footer.css">
     <link rel="stylesheet" href="./css/section-heading.css">
     <link rel="stylesheet" href="./css/smooth-scroll.css">
@@ -26,8 +25,12 @@
 
 
     <!-- ========================================
-         THUGIL - THREE.JS IMPORT MAP
+         JAVASCRIPT
     ========================================= -->
+
+    <script src="./js/main.js" defer></script>
+
+    <!-- Three.js -->
 
     <script type="importmap">
     {
@@ -37,54 +40,142 @@
     }
     </script>
 
-
-    <!-- ========================================
-         THUGIL - JAVASCRIPT
-    ========================================= -->
-
-    <script src="./js/main.js" defer></script>
-
-    <script type="module"
-            src="./js/entrance.js">
-    </script>
+    <script type="module" src="./js/entrance.js"></script>
 
     <script src="./js/heritage.js" defer></script>
-
     <script src="./js/catalogue.js" defer></script>
-
+    <script src="./js/new-arrivals.js" defer></script>
     <script src="./js/footer.js" defer></script>
-
     <script src="./js/section-heading.js" defer></script>
 
 
-    <!-- ========================================
-         THUGIL - SMOOTH SCROLLING
-    ========================================= -->
+    <!-- Lenis Smooth Scrolling -->
 
     <script
         src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"
         defer>
     </script>
 
-    <script
-        src="./js/smooth-scroll.js"
-        defer>
-    </script>
+    <script src="./js/smooth-scroll.js" defer></script>
+
+
+    <!-- Navigation -->
+
     <script src="./js/navigation.js" defer></script>
 
 </head>
 
 
 <body class="entrance-page">
+    <div
+    class="page-transition-overlay page-entering"
+    id="initial-page-overlay"
+    aria-hidden="true">
+</div>
+
+
     <!-- ========================================
-     THUGIL - MAIN NAVIGATION
-========================================= -->
+         THUGIL - MAIN NAVIGATION
+    ========================================= -->
+
+    <header class="site-header" id="site-header">
+
+        <nav class="main-navigation"
+             aria-label="Main navigation">
+
+            <ul class="navigation-list">
 
 
+                <!-- Login -->
+
+                <li class="navigation-item">
+
+                    <a href="./login.html"
+                       class="navigation-link">
+
+                        Login
+
+                    </a>
+
+                </li>
+
+
+                <!-- THUGIL Brand -->
+
+                <li class="navigation-item navigation-brand-item">
+
+                    <a href="#"
+                       class="navigation-brand"
+                       aria-label="THUGIL Home">
+
+                        <span class="navigation-brand-name">
+
+                            THUGIL
+
+                        </span>
+
+                        <span class="navigation-brand-tamil"
+                              lang="ta">
+
+                            துகில்
+
+                        </span>
+
+                    </a>
+
+                </li>
+
+
+                <!-- Our Story -->
+
+                <li class="navigation-item">
+
+                    <a href="#heritage"
+                       class="navigation-link">
+
+                        Our Story
+
+                    </a>
+
+                </li>
+
+
+                <!-- Collections -->
+
+                <li class="navigation-item navigation-collections">
+
+                    <a href="#catalogue"
+                       class="navigation-link">
+
+                        Collections
+
+                    </a>
+
+                </li>
+
+
+                <!-- New Arrivals -->
+
+                <li class="navigation-item">
+
+                    <a href="#new-arrivals"
+                       class="navigation-link">
+
+                        New Arrivals
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
 
 
     <!-- ========================================
-         PHASE 01 - CINEMATIC SAREE ENTRANCE
+         THUGIL - FLYING SAREE ENTRANCE
     ========================================= -->
 
     <main class="entrance-scroll">
@@ -92,33 +183,36 @@
         <section class="entrance-hero"
                  aria-label="Silk in motion">
 
-            <!-- Brand reveal -->
-
             <div class="entrance-brand">
 
                 <h1 class="brand-name">
+
                     THUGIL
+
                 </h1>
 
                 <p class="brand-tamil" lang="ta">
+
                     துகில்
+
                 </p>
 
             </div>
 
 
-            <!-- Realistic saree animation -->
+            <!-- Three.js Saree Canvas -->
 
-            <canvas
-                id="saree-canvas"
-                aria-hidden="true">
+            <canvas id="saree-canvas"
+                    aria-hidden="true">
             </canvas>
 
 
-            <!-- Scroll indicator -->
+            <!-- Scroll Hint -->
 
             <p class="scroll-hint">
+
                 SCROLL TO EXPLORE ↓
+
             </p>
 
         </section>
@@ -127,28 +221,22 @@
 
 
     <!-- ========================================
-         PHASE 02 - NAVIGATION BAR
-         Reserved for upcoming implementation
+         THUGIL - HERITAGE AND LEGACY
     ========================================= -->
 
+    <section class="heritage-section"
+             id="heritage"
+             aria-labelledby="legacy-title">
 
 
-    <!-- ========================================
-         PHASE 03 - HERITAGE AND LEGACY
-    ========================================= -->
-
-    <section
-        class="heritage-section"
-        id="heritage"
-        aria-labelledby="legacy-title">
-
-
-        <!-- SECTION HEADING -->
+        <!-- Section Heading -->
 
         <header class="section-heading">
 
             <p class="section-eyebrow">
+
                 THE STORY BEHIND EVERY THREAD
+
             </p>
 
             <h2 id="legacy-title"
@@ -179,83 +267,96 @@
         </header>
 
 
-        <!-- HERITAGE CONTENT WRAPPER -->
-
         <div class="heritage-wrapper">
 
 
-            <!-- LEFT SIDE: HERITAGE VIDEO -->
+            <!-- ========================================
+                 LEFT SIDE - HERITAGE VIDEO
+            ========================================= -->
 
-            <!-- LEFT SIDE: FLOATING HERITAGE ARCH -->
+            <div class="heritage-media">
 
-<div class="heritage-media">
-
-    <div class="heritage-arch-composition">
-
-        <!-- Background decorative arch -->
-
-        <div class="heritage-arch-back"
-             aria-hidden="true">
-        </div>
-
-        <!-- Antique gold outline -->
-
-        <div class="heritage-arch-outline"
-             aria-hidden="true">
-        </div>
-
-        <!-- Main heritage video -->
-
-        <div class="heritage-video-frame">
-
-            <video
-                id="heritage-video"
-                src="./assets/videos/heritage.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                aria-label="Traditional textile craftsmanship">
-            </video>
-
-        </div>
-
-        <!-- Floating pop-out label -->
-
-        <div class="heritage-floating-label">
-
-            <span class="floating-label-eyebrow">
-                WOVEN WITH
-            </span>
-
-            <span class="floating-label-title">
-                Tradition
-            </span>
-
-            <span class="floating-label-divider"
-                  aria-hidden="true">
-            </span>
-
-        </div>
-
-    </div>
-
-    <p class="heritage-video-caption">
-        THE ART OF WEAVING
-    </p>
-
-</div>
+                <div class="heritage-arch-composition">
 
 
-            <!-- RIGHT SIDE: BRAND STORY -->
+                    <!-- Background Arch Layer -->
+
+                    <div class="heritage-arch-back"
+                         aria-hidden="true">
+                    </div>
+
+
+                    <!-- Golden Arch Outline -->
+
+                    <div class="heritage-arch-outline"
+                         aria-hidden="true">
+                    </div>
+
+
+                    <!-- Heritage Video -->
+
+                    <div class="heritage-video-frame">
+
+                        <video
+                            id="heritage-video"
+                            src="./assets/videos/heritage.mp4"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                            preload="auto"
+                            aria-label="Traditional textile craftsmanship">
+
+                        </video>
+
+                    </div>
+
+
+                    <!-- Floating Tradition Label -->
+
+                    <div class="heritage-floating-label">
+
+                        <span class="floating-label-eyebrow">
+
+                            WOVEN WITH
+
+                        </span>
+
+                        <span class="floating-label-title">
+
+                            Tradition
+
+                        </span>
+
+                        <span class="floating-label-divider"
+                              aria-hidden="true">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Video Caption -->
+
+                <p class="heritage-video-caption">
+
+                    THE ART OF WEAVING
+
+                </p>
+
+            </div>
+
+
+            <!-- ========================================
+                 RIGHT SIDE - BRAND STORY
+            ========================================= -->
 
             <div class="heritage-content">
 
                 <p class="heritage-eyebrow">
 
-                    ROOTED IN HERITAGE.
-                    WOVEN FOR GENERATIONS.
+                    ROOTED IN HERITAGE. WOVEN FOR GENERATIONS.
 
                 </p>
 
@@ -316,6 +417,8 @@
                 </p>
 
 
+                <!-- Heritage Signature -->
+
                 <div class="heritage-signature">
 
                     <span class="heritage-brand">
@@ -339,18 +442,16 @@
     </section>
 
 
-
     <!-- ========================================
-         PHASE 04 - 360 DEGREE SAREE CATALOGUE
+         THUGIL - 360 DEGREE SAREE CATALOGUE
     ========================================= -->
 
-    <section
-        class="catalogue-section"
-        id="catalogue"
-        aria-labelledby="catalogue-title">
+    <section class="catalogue-section"
+             id="catalogue"
+             aria-labelledby="catalogue-title">
 
 
-        <!-- SECTION HEADING -->
+        <!-- Section Heading -->
 
         <header class="section-heading">
 
@@ -360,14 +461,12 @@
 
             </p>
 
-
             <h2 id="catalogue-title"
                 class="section-title">
 
                 The Timeless Collection
 
             </h2>
-
 
             <div class="section-ornament"
                  aria-hidden="true">
@@ -380,7 +479,6 @@
 
             </div>
 
-
             <p class="section-description">
 
                 Every weave tells a story.
@@ -391,59 +489,81 @@
         </header>
 
 
-        <!-- CATALOGUE CONTENT WRAPPER -->
-
         <div class="catalogue-wrapper">
-            <!-- LEFT SIDE: CATALOGUE STORY -->
-
-<div class="catalogue-content">
-
-    <p class="catalogue-eyebrow">
-        WOVEN WITH SOUL
-    </p>
-
-    <h3 class="catalogue-heading">
-        More than a saree.
-        <span>A story you wear.</span>
-    </h3>
-
-    <div class="catalogue-divider"></div>
-
-    <p class="catalogue-intro">
-        Every saree is a celebration of identity,
-        artistry and timeless grace.
-    </p>
-
-    <p class="catalogue-paragraph">
-        From the grandeur of Kanjeevaram to the
-        intricate artistry of Banarasi, every weave
-        carries the essence of its origin.
-    </p>
-
-    <p class="catalogue-paragraph">
-        Discover colours that speak, textures that
-        hold memories, and traditions that
-        transcend generations.
-    </p>
-
-    <p class="catalogue-quote">
-        Every drape carries a piece of India.
-    </p>
-
-</div>
 
 
-            <!-- 360 DEGREE CAROUSEL -->
+            <!-- ========================================
+                 LEFT SIDE - CATALOGUE STORY
+            ========================================= -->
 
-            <div
-                class="catalogue-stage"
-                id="catalogue-stage">
+            <div class="catalogue-content">
 
-                <div
-                    class="catalogue-orbit"
-                    id="catalogue-orbit">
+                <p class="catalogue-eyebrow">
 
-                    <!-- Saree cards generated by catalogue.js -->
+                    WOVEN WITH SOUL
+
+                </p>
+
+
+                <h2 class="catalogue-heading">
+
+                    More than a saree.
+
+                    <span>A story you wear.</span>
+
+                </h2>
+
+
+                <div class="catalogue-divider"></div>
+
+
+                <p class="catalogue-intro">
+
+                    Every saree is a celebration of identity,
+                    artistry and timeless grace.
+
+                </p>
+
+
+                <p class="catalogue-paragraph">
+
+                    From the grandeur of Kanjeevaram to the
+                    intricate artistry of Banarasi, every weave
+                    carries the essence of its origin.
+
+                </p>
+
+
+                <p class="catalogue-paragraph">
+
+                    Discover colours that speak, textures that
+                    hold memories, and traditions that transcend
+                    generations.
+
+                </p>
+
+
+                <p class="catalogue-quote">
+
+                    Every drape carries a piece of India.
+
+                </p>
+
+            </div>
+
+
+            <!-- ========================================
+                 RIGHT SIDE - ROTATING SAREE CATALOGUE
+            ========================================= -->
+
+            <div class="catalogue-stage"
+                 id="catalogue-stage">
+
+                <div class="catalogue-orbit"
+                     id="catalogue-orbit">
+
+                    <!-- Saree cards are generated dynamically
+                         by catalogue.js -->
 
                 </div>
 
@@ -454,72 +574,153 @@
     </section>
 
 
-
     <!-- ========================================
-         PHASE 05 - NEW ARRIVALS
-         Upcoming implementation
+         THUGIL - CLOSING HERITAGE STATEMENT
     ========================================= -->
 
+    <!-- New Arrivals Section -->
+<section
+    class="new-arrivals-section"
+    id="new-arrivals"
+    aria-labelledby="new-arrivals-title"
+>
 
+    <!-- Section Heading -->
+    <header class="section-heading">
 
-    <!-- ========================================
-         PHASE 06 - SHOP BY OCCASION
-         Upcoming implementation
-    ========================================= -->
+        <p class="section-eyebrow">
+            Fresh from the Loom
+        </p>
 
+        <h2 class="section-title" id="new-arrivals-title">
+            Newly Woven
+        </h2>
 
+        <div class="section-ornament" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
 
-    <!-- ========================================
-         PHASE 07 - ANATOMY OF A SAREE
-         Upcoming implementation
-    ========================================= -->
+        <p class="section-description">
+            New expressions of a timeless tradition.
+        </p>
 
+    </header>
 
+    <!-- New Arrivals Layout -->
+    <div class="new-arrivals-wrapper">
 
-    <!-- ========================================
-         PHASE 08 - ARTISAN STORY
-         Upcoming implementation
-    ========================================= -->
+        <!-- Left: Stacked Saree Cards -->
+        <div class="new-arrivals-visual">
 
+            <div
+                class="new-arrivals-stage"
+                id="new-arrivals-stage"
+            >
 
+                <div
+                    class="new-arrivals-stack"
+                    id="new-arrivals-stack"
+                >
+                    <!-- Saree cards generated by JavaScript -->
+                </div>
 
-    <!-- ========================================
-         PHASE 09 - COLOUR ATELIER
-         Upcoming implementation
-    ========================================= -->
+            </div>
 
+            <!-- Slider Navigation -->
+            <div class="new-arrivals-controls">
 
+                <button
+                    type="button"
+                    class="new-arrivals-prev"
+                    id="new-arrivals-prev"
+                    aria-label="Previous collection"
+                >
+                    &#8592;
+                </button>
 
-    <!-- ========================================
-         PHASE 10 - THUGIL LOOKBOOK
-         Upcoming implementation
-    ========================================= -->
+                <div
+                    class="new-arrivals-indicators"
+                    id="new-arrivals-indicators"
+                    role="group"
+                    aria-label="Select collection"
+                >
+                    <!-- Indicators generated by JavaScript -->
+                </div>
 
+                <button
+                    type="button"
+                    class="new-arrivals-next"
+                    id="new-arrivals-next"
+                    aria-label="Next collection"
+                >
+                    &#8594;
+                </button>
 
+            </div>
 
-    <!-- ========================================
-         PHASE 11 - THUGIL PROMISE
-         Upcoming implementation
-    ========================================= -->
+        </div>
 
+        <!-- Right: Dynamic Collection Content -->
+        <article
+            class="new-arrivals-content"
+            id="new-arrivals-content"
+            aria-labelledby="new-arrivals-collection-title"
+        >
 
+            <p
+                class="new-arrivals-eyebrow"
+                id="new-arrivals-eyebrow"
+            >
+                Regal by Nature
+            </p>
 
-    <!-- ========================================
-         PHASE 12 - NEWSLETTER
-         Upcoming implementation
-    ========================================= -->
+            <h3
+                class="new-arrivals-collection-title"
+                id="new-arrivals-collection-title"
+            >
+                The Royal Edit
+            </h3>
 
+            <div
+                class="new-arrivals-divider"
+                aria-hidden="true"
+            ></div>
 
+            <p
+                class="new-arrivals-intro"
+                id="new-arrivals-intro"
+            >
+                An ode to grandeur and refined craftsmanship.
+            </p>
 
-    <!-- ========================================
-         PHASE 13 - CLOSING HERITAGE STATEMENT
-    ========================================= -->
+            <p
+                class="new-arrivals-description"
+                id="new-arrivals-description"
+            >
+                Rich silken textures and intricate antique gold
+                zari celebrate the magnificence of traditional
+                Indian craftsmanship. Every detail reflects
+                a legacy of regal elegance and timeless artistry.
+            </p>
 
+            <blockquote
+                class="new-arrivals-quote"
+                id="new-arrivals-quote"
+            >
+                Elegance woven for generations.
+            </blockquote>
+
+        </article>
+
+    </div>
+
+</section>
     <section class="closing-statement"
              id="closing-statement">
 
         <div class="closing-content">
-
 
             <span class="closing-eyebrow">
 
@@ -542,13 +743,12 @@
             </p>
 
 
-            <!-- ANIMATED KOLAM DECORATION -->
+            <!-- Traditional Golden Kolam -->
 
             <div class="closing-decoration"
                  aria-hidden="true">
 
                 <span></span>
-
 
                 <svg id="footer-kolam"
                      viewBox="0 0 400 400">
@@ -559,7 +759,6 @@
 
                 </svg>
 
-
                 <span></span>
 
             </div>
@@ -569,9 +768,8 @@
     </section>
 
 
-
     <!-- ========================================
-         PHASE 14 - PROFESSIONAL FOOTER
+         THUGIL - PROFESSIONAL FOOTER
     ========================================= -->
 
     <footer class="site-footer" id="footer">
@@ -579,9 +777,7 @@
         <div class="footer-container">
 
 
-            <!-- ========================================
-                 FOOTER BRAND IDENTITY
-            ========================================= -->
+            <!-- Brand Identity -->
 
             <div class="footer-brand footer-reveal">
 
@@ -591,13 +787,12 @@
 
                 </h2>
 
-
-                <span class="footer-tamil" lang="ta">
+                <span class="footer-tamil"
+                      lang="ta">
 
                     துகில்
 
                 </span>
-
 
                 <p class="footer-tagline">
 
@@ -608,7 +803,6 @@
             </div>
 
 
-
             <!-- ========================================
                  FOOTER NAVIGATION
             ========================================= -->
@@ -616,85 +810,106 @@
             <div class="footer-grid">
 
 
-                <!-- COLUMN 01 - EXPLORE -->
+                <!-- Explore -->
 
                 <div class="footer-column footer-reveal">
 
                     <h3>Explore</h3>
 
                     <a href="./index.html">
+
                         Home
+
                     </a>
 
                     <a href="#heritage">
+
                         Our Heritage
+
                     </a>
 
                     <a href="#catalogue">
+
                         Saree Collections
+
                     </a>
 
                     <a href="#heritage">
+
                         Our Story
+
                     </a>
 
                 </div>
 
 
-
-                <!-- COLUMN 02 - COLLECTIONS -->
+                <!-- Collections -->
 
                 <div class="footer-column footer-reveal">
 
                     <h3>Collections</h3>
 
                     <a href="#catalogue">
+
                         Kanjeevaram Silk
+
                     </a>
 
                     <a href="#catalogue">
+
                         Banarasi Silk
+
                     </a>
 
                     <a href="#catalogue">
+
                         Traditional Weaves
+
                     </a>
 
                     <a href="#catalogue">
+
                         Explore All Sarees
+
                     </a>
 
                 </div>
 
 
-
-                <!-- COLUMN 03 - CUSTOMER CARE -->
+                <!-- Customer Care -->
 
                 <div class="footer-column footer-reveal">
 
                     <h3>Customer Care</h3>
 
                     <span class="footer-pending">
+
                         Contact Us
+
                     </span>
 
                     <span class="footer-pending">
+
                         Shipping &amp; Delivery
+
                     </span>
 
                     <span class="footer-pending">
+
                         Returns &amp; Exchanges
+
                     </span>
 
                     <span class="footer-pending">
+
                         Saree Care Guide
+
                     </span>
 
                 </div>
 
 
-
-                <!-- COLUMN 04 - STAY CONNECTED -->
+                <!-- Stay Connected -->
 
                 <div class="footer-column footer-reveal">
 
@@ -713,13 +928,12 @@
                     </p>
 
 
-
-                    <!-- SOCIAL MEDIA ICONS -->
+                    <!-- Social Media Icons -->
 
                     <div class="footer-socials">
 
 
-                        <!-- INSTAGRAM -->
+                        <!-- Instagram -->
 
                         <span class="footer-social"
                               title="Instagram — Coming soon">
@@ -727,30 +941,26 @@
                             <svg viewBox="0 0 24 24"
                                  aria-hidden="true">
 
-                                <rect
-                                    x="3"
-                                    y="3"
-                                    width="18"
-                                    height="18"
-                                    rx="5"/>
+                                <rect x="3"
+                                      y="3"
+                                      width="18"
+                                      height="18"
+                                      rx="5"/>
 
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="4"/>
+                                <circle cx="12"
+                                        cy="12"
+                                        r="4"/>
 
-                                <circle
-                                    cx="17.5"
-                                    cy="6.5"
-                                    r="1"/>
+                                <circle cx="17.5"
+                                        cy="6.5"
+                                        r="1"/>
 
                             </svg>
 
                         </span>
 
 
-
-                        <!-- FACEBOOK -->
+                        <!-- Facebook -->
 
                         <span class="footer-social"
                               title="Facebook — Coming soon">
@@ -768,8 +978,7 @@
                         </span>
 
 
-
-                        <!-- EMAIL -->
+                        <!-- Email -->
 
                         <span class="footer-social"
                               title="Email — Coming soon">
@@ -777,12 +986,11 @@
                             <svg viewBox="0 0 24 24"
                                  aria-hidden="true">
 
-                                <rect
-                                    x="3"
-                                    y="5"
-                                    width="18"
-                                    height="14"
-                                    rx="2"/>
+                                <rect x="3"
+                                      y="5"
+                                      width="18"
+                                      height="14"
+                                      rx="2"/>
 
                                 <path d="M3 6L12 13L21 6"/>
 
@@ -791,8 +999,7 @@
                         </span>
 
 
-
-                        <!-- MESSAGING -->
+                        <!-- Messaging -->
 
                         <span class="footer-social"
                               title="Messaging — Coming soon">
@@ -818,15 +1025,11 @@
             </div>
 
 
-
             <!-- ========================================
                  FOOTER BOTTOM
             ========================================= -->
 
             <div class="footer-bottom footer-reveal">
-
-
-                <!-- LEGAL LINKS -->
 
                 <div class="footer-legal">
 
@@ -845,13 +1048,11 @@
                 </div>
 
 
+                <!-- Back to Top Button -->
 
-                <!-- BACK TO TOP -->
-
-                <button
-                    type="button"
-                    class="back-to-top"
-                    id="back-to-top">
+                <button type="button"
+                        class="back-to-top"
+                        id="back-to-top">
 
                     Back to top
 
@@ -866,10 +1067,7 @@
             </div>
 
 
-
-            <!-- ========================================
-                 COPYRIGHT
-            ========================================= -->
+            <!-- Copyright -->
 
             <div class="footer-copyright">
 
@@ -891,7 +1089,6 @@
         </div>
 
     </footer>
-
 
 </body>
 

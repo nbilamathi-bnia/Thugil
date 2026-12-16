@@ -156,12 +156,27 @@ const originalPositions = new Float32Array(
 ======================================== */
 
 const textureLoader = new THREE.TextureLoader();
+let isTextureReady = false;
+let isFirstFrameRendered = false;
+function notifyEntranceReady() {
+
+    if (window.thugilEntranceReady) return;
+
+    window.thugilEntranceReady = true;
+
+    window.dispatchEvent(
+        new Event("thugil:entrance-ready")
+    );
+
+}
 
 const sareeTexture = textureLoader.load(
 
     "./assets/images/entrance/saree-realistic.png",
 
     () => {
+
+        isTextureReady = true;
 
         console.log(
             "THUGIL — Saree texture loaded successfully."
@@ -173,12 +188,20 @@ const sareeTexture = textureLoader.load(
 
     (error) => {
 
-        console.error(
-            "THUGIL — Saree texture loading failed:",
-            error
-        );
+    isTextureReady = false;
 
-    }
+    document.body.classList.add("no-webgl");
+
+    canvas.style.display = "none";
+
+    console.error(
+        "THUGIL — Saree texture loading failed:",
+        error
+    );
+
+    notifyEntranceReady();
+
+}
 
 );
 
@@ -823,6 +846,19 @@ if (!reducedMotion) {
         /* Render final scene */
 
         renderer.render(scene, camera);
+        /* Confirm the first textured frame is rendered */
+
+if (isTextureReady && !isFirstFrameRendered) {
+
+    isFirstFrameRendered = true;
+
+    notifyEntranceReady();
+
+    console.log(
+        "THUGIL — First textured saree frame rendered."
+    );
+
+}
 
     });
 
@@ -833,6 +869,8 @@ if (!reducedMotion) {
     canvas.style.display = "none";
 
     hint.style.display = "none";
+
+    notifyEntranceReady();
 
 }
 
