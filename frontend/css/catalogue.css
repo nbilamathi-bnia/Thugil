@@ -21,6 +21,12 @@
     width: 100%;
     max-width: 1600px;
     margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+
+    align-items: center;
+    gap: 3%;
 }
 
 /* Catalogue stage */
@@ -79,10 +85,12 @@
     -webkit-user-drag: none;
 }
 
-/* Scroll-triggered dissolve */
+/* ========================================
+   CATALOGUE - INDEPENDENT DISSOLVE
+======================================== */
 
 .catalogue-section.catalogue-ready
-.catalogue-wrapper {
+.catalogue-stage {
     opacity: 0;
     transform: translateY(25px);
     filter: blur(5px);
@@ -94,7 +102,7 @@
 }
 
 .catalogue-section.catalogue-ready.catalogue-visible
-.catalogue-wrapper {
+.catalogue-stage {
     opacity: 1;
     transform: translateY(0);
     filter: blur(0);
@@ -134,7 +142,7 @@
 @media (prefers-reduced-motion: reduce) {
 
     .catalogue-section.catalogue-ready
-    .catalogue-wrapper {
+    .catalogue-stage {
         opacity: 1;
         transform: none;
         filter: none;
@@ -196,5 +204,183 @@
         top: calc(100% + 10px);
         font-size: 12px;
         letter-spacing: 0.2px;
+    }
+}
+/* ========================================
+   THUGIL - CATALOGUE STORY CONTENT
+======================================== */
+
+.catalogue-content {
+    width: 100%;
+    max-width: 420px;
+    padding: 0 10px;
+    color: #593149;
+}
+
+
+/* ========================================
+   EYEBROW
+======================================== */
+
+.catalogue-eyebrow {
+    font-family: var(--font-body, "Poppins", sans-serif);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 2.5px;
+    line-height: 1.8;
+
+    color: #92734F;
+
+    margin-bottom: 10px;
+}
+
+
+/* ========================================
+   STORY HEADING
+======================================== */
+
+.catalogue-heading {
+    font-family: var(--font-brand, "Italiana", serif);
+
+    font-size: clamp(36px, 3.5vw, 52px);
+    font-weight: 400;
+    line-height: 1.05;
+
+    color: #593149;
+}
+
+.catalogue-heading span {
+    display: block;
+}
+
+
+/* ========================================
+   GOLD DIVIDER
+======================================== */
+
+.catalogue-divider {
+    width: 65px;
+    height: 1px;
+
+    background: #B89B72;
+
+    margin: 12px 0;
+}
+
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.catalogue-intro {
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+    line-height: 1.4;
+
+    color: #593149;
+
+    margin-bottom: 8px;
+}
+
+
+/* ========================================
+   STORY PARAGRAPHS
+======================================== */
+
+.catalogue-paragraph {
+    font-family: var(--font-body, "Poppins", sans-serif);
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: #67545D;
+
+    margin-bottom: 8px;
+}
+
+
+/* ========================================
+   CLOSING QUOTE
+======================================== */
+
+.catalogue-quote {
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.4;
+
+    color: #593149;
+
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+/* ========================================
+   THUGIL - STAGGERED CATALOGUE TEXT ANIMATION
+======================================== */
+
+/* Initial hidden state */
+
+.catalogue-section.catalogue-ready
+.catalogue-content > * {
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s
+            cubic-bezier(0.22, 1, 0.36, 1);
+
+    transition-delay:
+        var(--reveal-delay, 0ms);
+}
+
+
+/* Visible state */
+
+.catalogue-section.catalogue-ready.catalogue-visible
+.catalogue-content > * {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   REPEATABLE TEXT ANIMATION
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .catalogue-section.catalogue-ready:not(.catalogue-visible)
+    .catalogue-content > * {
+
+        transition-duration: 0s;
+        transition-delay: 0s;
+    }
+}
+
+
+/* ========================================
+   REDUCED-MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .catalogue-section.catalogue-ready
+    .catalogue-content > * {
+
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
     }
 }

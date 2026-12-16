@@ -7,10 +7,94 @@ document.addEventListener("DOMContentLoaded", async () => {
     const stage = document.getElementById("catalogue-stage");
     const orbit = document.getElementById("catalogue-orbit");
 
+    const catalogueContent =
+    document.querySelector(".catalogue-content");
+
+/* ========================================
+   DYNAMIC CATALOGUE CONFIGURATION
+======================================== */
+
+const SIZE_CONFIG = {
+    minimumHeight: 340,
+    maximumHeight: 700,
+    heightMultiplier: 1.05,
+    mobileBreakpoint: 900
+};
+
+function updateCatalogueHeight() {
+
+    if (!catalogueContent || !stage) {
+        return;
+    }
+
+    if (window.innerWidth <= SIZE_CONFIG.mobileBreakpoint) {
+
+        stage.style.removeProperty(
+            "--catalogue-dynamic-height"
+        );
+
+        return;
+    }
+
+    const contentHeight =
+        catalogueContent.offsetHeight;
+
+    const dynamicHeight = Math.max(
+
+        SIZE_CONFIG.minimumHeight,
+
+        Math.min(
+            SIZE_CONFIG.maximumHeight,
+            contentHeight * SIZE_CONFIG.heightMultiplier
+        )
+
+    );
+
+    stage.style.setProperty(
+        "--catalogue-dynamic-height",
+        `${dynamicHeight}px`
+    );
+}
+
+if (catalogueContent) {
+
+    if ("ResizeObserver" in window) {
+
+        const contentObserver = new ResizeObserver(
+            updateCatalogueHeight
+        );
+
+        contentObserver.observe(catalogueContent);
+    }
+
+    window.addEventListener(
+        "resize",
+        updateCatalogueHeight
+    );
+
+    updateCatalogueHeight();
+}
+
     if (!section || !stage || !orbit) {
         console.error("Catalogue elements not found.");
         return;
     }
+    /* ========================================
+   STAGGERED CATALOGUE TEXT TIMING
+======================================== */
+
+const contentElements = section.querySelectorAll(
+    ".catalogue-content > *"
+);
+
+contentElements.forEach((element, index) => {
+
+    element.style.setProperty(
+        "--reveal-delay",
+        `${300 + index * 140}ms`
+    );
+
+});
 
     /* ========================================
        1. CONFIGURATION
@@ -120,10 +204,12 @@ cards.push(card);
    function calculateDimensions() {
 
     const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
 
     cardWidth = Math.min(
         CONFIG.maxCardWidth,
-        stageWidth * 0.22
+        stageWidth * 0.22,
+        stageHeight * 0.45
     );
 
     const cardHeight =
@@ -400,21 +486,27 @@ function renderCatalogue() {
 
                     if (isVisible) {
 
-                        section.classList.add(
-                            "catalogue-visible"
-                        );
+    section.classList.add(
+        "catalogue-visible"
+    );
 
-                        startAnimation();
+    startAnimation();
 
-                    } else {
+} else {
 
-                        stopAnimation();
-                    }
+    section.classList.remove(
+        "catalogue-visible"
+    );
+
+    stopAnimation();
+
+}
                 });
             },
             {
-                threshold: 0.1
-            }
+    threshold: 0,
+    rootMargin: "0px"
+}
         );
 
         observer.observe(section);

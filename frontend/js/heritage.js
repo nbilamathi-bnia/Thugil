@@ -16,10 +16,64 @@ document.addEventListener("DOMContentLoaded", () => {
     const contentElements = heritageSection.querySelectorAll(
         ".heritage-content > *"
     );
+    /* ========================================
+   PARALLAX ELEMENTS
+======================================== */
+
+const archBack = heritageSection.querySelector(
+    ".heritage-arch-back"
+);
+
+const archOutline = heritageSection.querySelector(
+    ".heritage-arch-outline"
+);
+
+const floatingLabel = heritageSection.querySelector(
+    ".heritage-floating-label"
+);
 
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
+    /* ========================================
+   PARALLAX CONFIGURATION
+======================================== */
+
+const PARALLAX_CONFIG = {
+    backMovement: 18,
+    outlineMovement: -14,
+    labelMovement: -8,
+    smoothing: 0.08
+};
+let targetProgress = 0;
+let currentProgress = 0;
+let parallaxFrame = null;
+
+/* ========================================
+   CALCULATE PARALLAX SCROLL PROGRESS
+======================================== */
+
+function calculateScrollProgress() {
+
+    const rect = heritageSection.getBoundingClientRect();
+
+    const viewportHeight = window.innerHeight;
+
+    const sectionCenter = rect.top + rect.height / 2;
+
+    const viewportCenter = viewportHeight / 2;
+
+    const travelDistance = (viewportHeight + rect.height) / 2;
+
+    const progress =
+        (viewportCenter - sectionCenter) / travelDistance;
+
+    targetProgress = Math.max(
+        -1,
+        Math.min(1, progress)
+    );
+
+}
 
     /* ========================================
        1. STAGGERED TEXT TIMING

@@ -53,17 +53,19 @@
     overflow: visible;
 }
 
+
 #kolam-dots {
-    fill: var(--auth-ivory);
+    fill: var(--auth-gold);
 }
 
 #kolam-lines {
     fill: none;
-    stroke: var(--auth-ivory);
+    stroke: var(--auth-gold);
     stroke-width: 3.8;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
 
 /* Brand identity */
 
@@ -247,25 +249,54 @@
     outline-color: var(--auth-gold);
 }
 
+
 /* ========================================
    ANIMATIONS
 ======================================== */
 
+/* Login and registration dissolve-pop */
+
 .fade-in {
-    animation: fadeIn 0.8s ease both;
+    animation: fadeIn 0.65s
+        cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes fadeIn {
+
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(12px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* THUGIL brand dissolve */
+
+.brand-dissolve {
+    animation: brandDissolve 0.8s
+        ease-out 0.3s both;
+}
+
+@keyframes brandDissolve {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
     }
+
 }
+
 
 /* ========================================
    RESPONSIVE DESIGN
@@ -307,4 +338,14 @@
     .auth-page * {
         transition: none;
     }
+}
+@media (prefers-reduced-motion: reduce) {
+
+    .fade-in,
+    .brand-dissolve {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
 }

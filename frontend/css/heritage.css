@@ -1,6 +1,5 @@
-
 /* ========================================
-   THUGIL - Heritage and Legacy
+   THUGIL - HERITAGE AND LEGACY
 ======================================== */
 
 .heritage-section {
@@ -10,28 +9,40 @@
     min-height: 100vh;
 
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: transparent;
 
+    background: transparent;
     color: #593149;
 
     padding: 45px 6%;
     overflow: hidden;
 }
 
-/* Landscape layout */
+
+/* ========================================
+   HERITAGE - MAIN LAYOUT
+======================================== */
 
 .heritage-wrapper {
     width: 100%;
-    max-width: 1440px;
+    max-width: 1000px;
 
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+
+    grid-template-columns:
+        minmax(0, 320px)
+        minmax(0, 570px);
 
     align-items: center;
-    gap: clamp(30px, 7vw, 110px);
+    justify-content: center;
+
+    gap: clamp(30px, 4vw, 60px);
+
+    margin: 0 auto;
 }
+
 
 /* ========================================
    LEFT SECTION - VIDEO
@@ -43,22 +54,103 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+
+    padding: 15px;
 }
+
+
+/* ========================================
+   FLOATING ARCH COMPOSITION
+======================================== */
+
+.heritage-arch-composition {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: 280px;
+
+    margin: 0 auto;
+
+    overflow: visible;
+}
+
+
+/* ========================================
+   BACKGROUND DECORATIVE ARCH
+======================================== */
+
+.heritage-arch-back {
+    position: absolute;
+    inset: 0;
+
+    background: #EAD6C4;
+
+    border-radius:
+        50% 50% 12px 12px /
+        30% 30% 12px 12px;
+
+    transform: translate(-18px, 18px);
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   ANTIQUE-GOLD ARCH OUTLINE
+======================================== */
+
+.heritage-arch-outline {
+    position: absolute;
+    inset: 0;
+
+    border: 1.5px solid #B89B72;
+
+    border-radius:
+        50% 50% 12px 12px /
+        30% 30% 12px 12px;
+
+    transform: translate(18px, -18px);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   MAIN HERITAGE VIDEO FRAME
+======================================== */
 
 .heritage-video-frame {
     position: relative;
 
-    width: min(100%, 280px);
+    width: 100%;
+    max-width: 100%;
+
     aspect-ratio: 9 / 16;
 
-    border-radius: 28px;
+    border-radius:
+        50% 50% 12px 12px /
+        30% 30% 12px 12px;
+
     overflow: hidden;
 
     background: #E8D9C5;
 
     box-shadow:
         0 20px 50px rgba(89, 49, 73, 0.12);
+
+    margin: 0;
+
+    z-index: 2;
 }
+
+
+/* Video fitting */
 
 .heritage-video-frame video {
     display: block;
@@ -69,48 +161,142 @@
     object-fit: cover;
 }
 
+
+/* Video caption */
+
 .heritage-video-caption {
-    margin-top: 22px;
+    margin-top: 26px;
 
     font-size: 10px;
     letter-spacing: 4px;
 
     color: #92734F;
+
     text-align: center;
 }
+
+
+/* ========================================
+   FLOATING POP-OUT LABEL
+   Temporarily hidden until next step
+======================================== */
+
+/* ========================================
+   FLOATING HERITAGE POP-OUT LABEL
+======================================== */
+
+.heritage-floating-label {
+    position: absolute;
+
+    right: -28px;
+    bottom: 35px;
+
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 18px 24px;
+
+    background: #FFF8EE;
+    border: 1px solid #B89B72;
+    border-radius: 3px;
+
+    box-shadow:
+        0 10px 30px rgba(89, 49, 73, 0.12);
+
+    pointer-events: none;
+}
+
+
+/* Small upper text */
+
+.floating-label-eyebrow {
+    font-family: var(--font-body, "Poppins", sans-serif);
+
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 3px;
+
+    color: #92734F;
+}
+
+
+/* Main label text */
+
+.floating-label-title {
+    font-family: var(--font-brand, "Italiana", serif);
+
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.1;
+
+    color: #593149;
+}
+
+
+/* Gold decorative divider */
+
+.floating-label-divider {
+    width: 35px;
+    height: 1px;
+
+    background: #B89B72;
+
+    margin-top: 4px;
+}
+
 
 /* ========================================
    RIGHT SECTION - STORYTELLING
 ======================================== */
 
 .heritage-content {
+    width: 100%;
     max-width: 570px;
 }
+
+
+/* Eyebrow */
 
 .heritage-eyebrow {
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 2.5px;
 
+    letter-spacing: 2.5px;
     line-height: 1.8;
+
     color: #92734F;
 
-    margin-bottom: 24px;
+    margin-bottom: 10px;
 }
 
-.heritage-heading {
-    font-family: var(--font-brand, "Italiana", serif);
 
-    font-size: clamp(42px, 4.5vw, 76px);
+/* Story heading */
+
+.heritage-heading {
+    font-family:
+        var(--font-brand, "Italiana", serif);
+
+    font-size: clamp(36px, 3.5vw, 52px);
+
     font-weight: 400;
-    line-height: 1.08;
+    line-height: 1.05;
 
     color: #593149;
 }
 
+
 .heritage-heading span {
     display: block;
 }
+
+
+/* Gold divider */
 
 .heritage-divider {
     width: 65px;
@@ -118,55 +304,73 @@
 
     background: #B89B72;
 
-    margin: 28px 0;
+    margin: 12px 0;
 }
+
+
+/* Introduction */
 
 .heritage-intro {
     font-family: Georgia, serif;
 
-    font-size: clamp(19px, 2vw, 25px);
-    line-height: 1.6;
+    font-size: 19px;
+    line-height: 1.4;
 
-    margin-bottom: 22px;
+    margin-bottom: 8px;
 }
 
+
+/* Story paragraphs */
+
 .heritage-paragraph {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-    line-height: 1.95;
+
+    line-height: 1.6;
 
     color: #67545D;
 
-    margin-bottom: 18px;
+    margin-bottom: 8px;
 }
+
+
+/* Heritage quote */
 
 .heritage-quote {
     font-family: Georgia, serif;
-    font-size: 19px;
+
+    font-size: 17px;
     font-style: italic;
 
-    line-height: 1.6;
+    line-height: 1.4;
 
     color: #593149;
 
-    margin-top: 28px;
-    margin-bottom: 30px;
+    margin-top: 12px;
+    margin-bottom: 12px;
 }
 
-/* Brand signature */
+
+/* ========================================
+   BRAND SIGNATURE
+======================================== */
 
 .heritage-signature {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+
+    gap: 4px;
 }
 
+
 .heritage-brand {
-    font-family: var(--font-brand, "Italiana", serif);
+    font-family:
+        var(--font-brand, "Italiana", serif);
 
     font-size: 30px;
     letter-spacing: 6px;
 }
+
 
 .heritage-tagline {
     font-size: 9px;
@@ -175,29 +379,37 @@
     color: #92734F;
 }
 
+
 /* ========================================
    DISSOLVING VIDEO ANIMATION
 ======================================== */
 
-.heritage-section.heritage-ready .heritage-media {
+.heritage-section.heritage-ready
+.heritage-media {
+
     opacity: 0;
-    transform: translateY(25px) scale(0.96);
+
+    transform:
+        translateY(25px)
+        scale(0.96);
+
     filter: blur(6px);
 
     transition:
         opacity 1.8s ease-in-out,
-        transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.8s
+            cubic-bezier(0.22, 1, 0.36, 1),
         filter 1.8s ease-in-out;
 
     transition-delay: 200ms;
 }
 
-.heritage-section.heritage-ready.heritage-visible .heritage-media {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-}
-.heritage-section.heritage-visible .heritage-media {
+
+/* Video visible state */
+
+.heritage-section.heritage-visible
+.heritage-media {
+
     opacity: 1;
 
     transform:
@@ -207,6 +419,7 @@
     filter: blur(0);
 }
 
+
 /* ========================================
    STAGGERED TEXT ANIMATION
 ======================================== */
@@ -215,136 +428,32 @@
 .heritage-content > * {
 
     opacity: 0;
+
     transform: translateY(25px);
 
     transition:
         opacity 1.2s ease,
-        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 1.2s
+            cubic-bezier(0.22, 1, 0.36, 1);
 
-    transition-delay: var(--reveal-delay, 0ms);
+    transition-delay:
+        var(--reveal-delay, 0ms);
 }
+
+
+/* Text visible state */
 
 .heritage-section.heritage-visible
 .heritage-content > * {
 
     opacity: 1;
+
     transform: translateY(0);
 }
 
-/* ========================================
-   RESPONSIVE DESIGN
-======================================== */
-
-@media (max-width: 900px) {
-
-    .heritage-section {
-        padding: 65px 7%;
-    }
-
-    .heritage-wrapper {
-    width: 100%;
-    max-width: 1000px;
-
-    display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 40px;
-}
-
-    .heritage-video-frame {
-        width: min(100%, 320px);
-    }
-
-    .heritage-content {
-        max-width: 650px;
-        margin: auto;
-    }
-
-    .heritage-heading {
-        font-size: 48px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .heritage-section {
-        padding: 50px 6%;
-    }
-
-    .heritage-heading {
-        font-size: 42px;
-    }
-
-    .heritage-video-frame {
-        border-radius: 22px;
-    }
-
-    .heritage-paragraph {
-        font-size: 13px;
-    }
-}
-
-/* Reduced-motion accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .heritage-section.heritage-ready .heritage-media,
-    .heritage-section.heritage-ready
-    .heritage-content > * {
-
-        opacity: 1;
-        transform: none;
-        filter: none;
-        transition: none;
-    }
-}
-/* Compact heritage content */
-
-.heritage-eyebrow {
-    margin-bottom: 10px;
-}
-
-.heritage-heading {
-    font-size: clamp(36px, 3.5vw, 52px);
-    line-height: 1.05;
-}
-
-.heritage-divider {
-    margin: 12px 0;
-}
-
-.heritage-intro {
-    font-size: 19px;
-    line-height: 1.4;
-    margin-bottom: 8px;
-}
-
-.heritage-paragraph {
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 8px;
-}
-
-.heritage-quote {
-    font-size: 17px;
-    line-height: 1.4;
-    margin-top: 12px;
-    margin-bottom: 12px;
-}
-
-.heritage-signature {
-    gap: 4px;
-}
-
-.heritage-video-caption {
-    margin-top: 10px;
-}
 
 /* ========================================
-   THUGIL - REPEATABLE HERITAGE DISSOLVE
+   REPEATABLE HERITAGE DISSOLVE
 ======================================== */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -356,17 +465,231 @@
 
         transition-duration: 0s;
         transition-delay: 0s;
-
     }
 
-    /* Reset all legacy content animations */
+
+    /* Reset text animation */
 
     .heritage-section.heritage-ready:not(.heritage-visible)
     .heritage-content > * {
 
         transition-duration: 0s;
         transition-delay: 0s;
+    }
+}
 
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .heritage-section {
+        padding: 45px 7%;
     }
 
+
+    .heritage-wrapper {
+        max-width: 800px;
+
+        grid-template-columns:
+            minmax(0, 280px)
+            minmax(0, 1fr);
+
+        gap: 25px;
+    }
+
+
+    .heritage-arch-composition {
+        max-width: 260px;
+    }
+
+
+    .heritage-content {
+        max-width: 650px;
+    }
+
+
+    .heritage-heading {
+        font-size: clamp(32px, 5vw, 48px);
+    }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 650px) {
+
+    .heritage-section {
+        min-height: auto;
+
+        padding: 40px 7%;
+    }
+
+
+    .heritage-wrapper {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+
+    .heritage-media {
+        padding: 15px;
+    }
+
+
+    .heritage-arch-composition {
+        max-width: 250px;
+    }
+
+
+    .heritage-content {
+        max-width: 500px;
+
+        margin: 0 auto;
+
+        text-align: center;
+    }
+
+
+    .heritage-divider {
+        margin: 15px auto;
+    }
+
+
+    .heritage-heading {
+        font-size: clamp(32px, 7vw, 44px);
+    }
+
+
+    .heritage-signature {
+        align-items: center;
+    }
+
+
+    .heritage-video-caption {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+}
+
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+
+    .heritage-section {
+        padding: 35px 6%;
+    }
+
+
+    .heritage-arch-composition {
+        max-width: 230px;
+    }
+
+
+    .heritage-heading {
+        font-size: 36px;
+    }
+
+
+    .heritage-intro {
+        font-size: 17px;
+    }
+
+
+    .heritage-paragraph {
+        font-size: 13px;
+    }
+
+
+    .heritage-arch-back {
+        transform: translate(-9px, 9px);
+    }
+
+
+    .heritage-arch-outline {
+        transform: translate(9px, -9px);
+    }
+}
+
+
+/* ========================================
+   REDUCED-MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .heritage-section.heritage-ready
+    .heritage-media,
+
+    .heritage-section.heritage-ready
+    .heritage-content > * {
+
+        opacity: 1;
+
+        transform: none;
+        filter: none;
+
+        transition: none;
+    }
+}
+/* ========================================
+   THUGIL - REPEATABLE POP-OUT ANIMATION
+======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Initial hidden state */
+
+    .heritage-section.heritage-ready
+    .heritage-floating-label {
+
+        opacity: 0;
+
+        transform:
+            translate(-30px, 15px)
+            scale(0.85);
+
+        filter: blur(4px);
+
+        transform-origin: bottom left;
+    }
+
+
+    /* Visible state */
+
+    .heritage-section.heritage-ready.heritage-visible
+    .heritage-floating-label {
+
+        opacity: 1;
+
+        transform:
+            translate(0, 0)
+            scale(1);
+
+        filter: blur(0);
+
+        transition:
+            opacity 0.9s ease,
+            transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+            filter 0.9s ease;
+
+        transition-delay: 1s;
+    }
+
+
+    /* Reset when leaving the section */
+
+    .heritage-section.heritage-ready:not(.heritage-visible)
+    .heritage-floating-label {
+
+        transition: none;
+    }
 }

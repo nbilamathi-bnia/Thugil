@@ -1,361 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THUGIL — Silk in motion</title>
-<link rel="stylesheet" href="./css/global.css">
-<link rel="stylesheet" href="./css/entrance.css">
-<link rel="stylesheet" href="./css/brand.css">
-<link rel="stylesheet" href="./css/heritage.css">
-<script src="./js/main.js" defer></script>
-<script src="./js/entrance.js" defer></script>
-<script src="./js/heritage.js" defer></script>
-<link rel="stylesheet" href="./css/catalogue.css">
-<script src="./js/catalogue.js" defer></script>
-<link rel="stylesheet" href="./css/footer.css">
-<script src="./js/footer.js" defer></script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>THUGIL — Silk in motion</title>
+
+    <!-- ========================================
+         THUGIL - STYLESHEETS
+    ========================================= -->
+
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/entrance.css">
+    <link rel="stylesheet" href="./css/brand.css">
+    <link rel="stylesheet" href="./css/heritage.css">
+    <link rel="stylesheet" href="./css/catalogue.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/section-heading.css">
+    <link rel="stylesheet" href="./css/smooth-scroll.css">
+
+
+    <!-- ========================================
+         THUGIL - THREE.JS IMPORT MAP
+    ========================================= -->
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+        }
+    }
+    </script>
+
+
+    <!-- ========================================
+         THUGIL - JAVASCRIPT
+    ========================================= -->
+
+    <script src="./js/main.js" defer></script>
+
+    <script type="module"
+            src="./js/entrance.js">
+    </script>
+
+    <script src="./js/heritage.js" defer></script>
+
+    <script src="./js/catalogue.js" defer></script>
+
+    <script src="./js/footer.js" defer></script>
+
+    <script src="./js/section-heading.js" defer></script>
+
+
+    <!-- ========================================
+         THUGIL - SMOOTH SCROLLING
+    ========================================= -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"
+        defer>
+    </script>
+
+    <script
+        src="./js/smooth-scroll.js"
+        defer>
+    </script>
+
 </head>
+
+
 <body class="entrance-page">
-<main class="entrance-scroll">
-<section class="entrance-hero" aria-label="Silk in motion">
-<div class="entrance-brand"><h1 class="brand-name">THUGIL</h1><p class="brand-tamil" lang="ta">துகில்</p></div>
-<canvas id="saree-canvas" aria-hidden="true"></canvas>
-<p class="scroll-hint">SCROLL TO EXPLORE ↓</p>
-</section>
-</main>
 
-<!-- ========================================
-     THUGIL - HERITAGE AND LEGACY
-========================================= -->
 
-<section class="heritage-section" id="heritage"
-         aria-labelledby="heritage-heading">
+    <!-- ========================================
+         PHASE 01 - CINEMATIC SAREE ENTRANCE
+    ========================================= -->
 
-    <div class="heritage-wrapper">
+    <main class="entrance-scroll">
 
-        <!-- LEFT SIDE: HERITAGE VIDEO -->
+        <section class="entrance-hero"
+                 aria-label="Silk in motion">
 
-        <div class="heritage-media">
+            <!-- Brand reveal -->
 
-            <div class="heritage-video-frame">
-                
-                <video
-                    id="heritage-video"
-                    src="./assets/videos/heritage.mp4"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                    aria-label="Traditional textile craftsmanship">
-                </video>
-        
-            </div>
+            <div class="entrance-brand">
 
-            <p class="heritage-video-caption">
-                THE ART OF WEAVING
-            </p>
+                <h1 class="brand-name">
+                    THUGIL
+                </h1>
 
-        </div>
-
-        <!-- RIGHT SIDE: BRAND STORY -->
-
-        <div class="heritage-content">
-
-            <p class="heritage-eyebrow">
-                ROOTED IN HERITAGE. WOVEN FOR GENERATIONS.
-            </p>
-
-            <h2 id="heritage-heading" class="heritage-heading">
-                Not just woven.
-                <span>Inherited.</span>
-            </h2>
-
-            <div class="heritage-divider"></div>
-
-            <p class="heritage-intro">
-                Before a saree becomes a celebration,
-                it begins with a thread.
-            </p>
-
-            <p class="heritage-paragraph">
-                A thread guided by skilled hands,
-                shaped by patience, and inspired by
-                traditions carried through generations.
-            </p>
-
-            <p class="heritage-paragraph">
-                In every weave lives the soul of Tamil Nadu.
-                In every intricate detail rests the wisdom
-                of artisans. And in every drape unfolds
-                a story that transcends time.
-            </p>
-
-            <p class="heritage-paragraph">
-                At THUGIL, we believe heritage is not merely
-                something we preserve. It is something we wear,
-                celebrate and carry forward.
-            </p>
-
-            <p class="heritage-quote">
-                Because some traditions are never meant to fade.
-            </p>
-
-            <div class="heritage-signature">
-                <span class="heritage-brand">THUGIL</span>
-                <span class="heritage-tagline">
-                    A LEGACY IN EVERY THREAD.
-                </span>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ========================================
-     THUGIL - 360 DEGREE SAREE CATALOGUE
-========================================= -->
-
-<section
-    class="catalogue-section"
-    id="catalogue"
-    aria-label="THUGIL saree collections">
-
-    <div class="catalogue-wrapper">
-
-        <div
-            class="catalogue-stage"
-            id="catalogue-stage">
-
-            <div
-                class="catalogue-orbit"
-                id="catalogue-orbit">
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ========================================
-     THUGIL - CLOSING HERITAGE STATEMENT
-========================================= -->
-
-
-<!-- ========================================
-     THUGIL - CLOSING HERITAGE STATEMENT
-========================================= -->
-
-<section class="closing-statement" id="closing-statement">
-
-    <div class="closing-content">
-
-        <span class="closing-eyebrow">
-            THE BEAUTY OF TRADITION
-        </span>
-
-        <h2>
-            Some legacies are meant to be worn.
-        </h2>
-
-        <p>
-            Rooted in tradition. Draped in elegance.
-        </p>
-
-        <div class="closing-decoration" aria-hidden="true">
-
-            <span></span>
-
-            <svg id="footer-kolam"
-                 viewBox="0 0 400 400">
-
-                <g id="footer-kolam-dots"></g>
-
-                <g id="footer-kolam-lines"></g>
-
-            </svg>
-
-            <span></span>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ========================================
-     THUGIL - PROFESSIONAL FOOTER
-========================================= -->
-
-<footer class="site-footer" id="footer">
-
-    <div class="footer-container">
-
-        <!-- Brand identity -->
-
-        <div class="footer-brand footer-reveal">
-
-            <h2 class="footer-logo">THUGIL</h2>
-
-            <span class="footer-tamil" lang="ta">
-                துகில்
-            </span>
-
-            <p class="footer-tagline">
-                A LEGACY IN EVERY THREAD
-            </p>
-
-        </div>
-
-
-        <!-- Footer navigation -->
-
-        <div class="footer-grid">
-
-            <!-- Explore -->
-
-            <div class="footer-column footer-reveal">
-
-                <h3>Explore</h3>
-
-                <a href="./index.html">Home</a>
-
-                <a href="#heritage">Our Heritage</a>
-
-                <a href="#catalogue">Saree Collections</a>
-
-                <a href="#heritage">Our Story</a>
-
-            </div>
-
-
-            <!-- Collections -->
-
-            <div class="footer-column footer-reveal">
-
-                <h3>Collections</h3>
-
-                <a href="#catalogue">Kanjeevaram Silk</a>
-
-                <a href="#catalogue">Banarasi Silk</a>
-
-                <a href="#catalogue">Traditional Weaves</a>
-
-                <a href="#catalogue">Explore All Sarees</a>
-
-            </div>
-
-
-            <!-- Customer care -->
-
-            <div class="footer-column footer-reveal">
-
-                <h3>Customer Care</h3>
-
-                <span class="footer-pending">Contact Us</span>
-
-                <span class="footer-pending">Shipping &amp; Delivery</span>
-
-                <span class="footer-pending">Returns &amp; Exchanges</span>
-
-                <span class="footer-pending">Saree Care Guide</span>
-
-            </div>
-
-
-            <!-- Stay connected -->
-
-            <div class="footer-column footer-reveal">
-
-                <h3>Stay Connected</h3>
-
-                <p>Tamil Nadu, India</p>
-
-                <p class="footer-description">
-                    Celebrating the art of Indian weaving.
+                <p class="brand-tamil" lang="ta">
+                    துகில்
                 </p>
 
-                <div class="footer-socials">
+            </div>
 
-                    <!-- Instagram -->
 
-                    <span class="footer-social"
-                          title="Instagram — Coming soon">
+            <!-- Realistic saree animation -->
 
-                        <svg viewBox="0 0 24 24"
-                             aria-hidden="true">
+            <canvas
+                id="saree-canvas"
+                aria-hidden="true">
+            </canvas>
 
-                            <rect x="3" y="3"
-                                  width="18" height="18" rx="5"/>
 
-                            <circle cx="12" cy="12" r="4"/>
+            <!-- Scroll indicator -->
 
-                            <circle cx="17.5" cy="6.5" r="1"/>
+            <p class="scroll-hint">
+                SCROLL TO EXPLORE ↓
+            </p>
 
-                        </svg>
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         PHASE 02 - NAVIGATION BAR
+         Reserved for upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 03 - HERITAGE AND LEGACY
+    ========================================= -->
+
+    <section
+        class="heritage-section"
+        id="heritage"
+        aria-labelledby="legacy-title">
+
+
+        <!-- SECTION HEADING -->
+
+        <header class="section-heading">
+
+            <p class="section-eyebrow">
+                THE STORY BEHIND EVERY THREAD
+            </p>
+
+            <h2 id="legacy-title"
+                class="section-title">
+
+                Our Heritage &amp; Legacy
+
+            </h2>
+
+            <div class="section-ornament"
+                 aria-hidden="true">
+
+                <span></span>
+
+                <i></i>
+
+                <span></span>
+
+            </div>
+
+            <p class="section-description">
+
+                Centuries of craftsmanship.
+                Generations of elegance.
+
+            </p>
+
+        </header>
+
+
+        <!-- HERITAGE CONTENT WRAPPER -->
+
+        <div class="heritage-wrapper">
+
+
+            <!-- LEFT SIDE: HERITAGE VIDEO -->
+
+            <!-- LEFT SIDE: FLOATING HERITAGE ARCH -->
+
+<div class="heritage-media">
+
+    <div class="heritage-arch-composition">
+
+        <!-- Background decorative arch -->
+
+        <div class="heritage-arch-back"
+             aria-hidden="true">
+        </div>
+
+        <!-- Antique gold outline -->
+
+        <div class="heritage-arch-outline"
+             aria-hidden="true">
+        </div>
+
+        <!-- Main heritage video -->
+
+        <div class="heritage-video-frame">
+
+            <video
+                id="heritage-video"
+                src="./assets/videos/heritage.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-label="Traditional textile craftsmanship">
+            </video>
+
+        </div>
+
+        <!-- Floating pop-out label -->
+
+        <div class="heritage-floating-label">
+
+            <span class="floating-label-eyebrow">
+                WOVEN WITH
+            </span>
+
+            <span class="floating-label-title">
+                Tradition
+            </span>
+
+            <span class="floating-label-divider"
+                  aria-hidden="true">
+            </span>
+
+        </div>
+
+    </div>
+
+    <p class="heritage-video-caption">
+        THE ART OF WEAVING
+    </p>
+
+</div>
+
+
+            <!-- RIGHT SIDE: BRAND STORY -->
+
+            <div class="heritage-content">
+
+                <p class="heritage-eyebrow">
+
+                    ROOTED IN HERITAGE.
+                    WOVEN FOR GENERATIONS.
+
+                </p>
+
+
+                <h2 id="heritage-heading"
+                    class="heritage-heading">
+
+                    Not just woven.
+
+                    <span>Inherited.</span>
+
+                </h2>
+
+
+                <div class="heritage-divider"></div>
+
+
+                <p class="heritage-intro">
+
+                    Before a saree becomes a celebration,
+                    it begins with a thread.
+
+                </p>
+
+
+                <p class="heritage-paragraph">
+
+                    A thread guided by skilled hands,
+                    shaped by patience, and inspired by
+                    traditions carried through generations.
+
+                </p>
+
+
+                <p class="heritage-paragraph">
+
+                    In every weave lives the soul of Tamil Nadu.
+                    In every intricate detail rests the wisdom
+                    of artisans. And in every drape unfolds
+                    a story that transcends time.
+
+                </p>
+
+
+                <p class="heritage-paragraph">
+
+                    At THUGIL, we believe heritage is not merely
+                    something we preserve. It is something we wear,
+                    celebrate and carry forward.
+
+                </p>
+
+
+                <p class="heritage-quote">
+
+                    Because some traditions are never meant to fade.
+
+                </p>
+
+
+                <div class="heritage-signature">
+
+                    <span class="heritage-brand">
+
+                        THUGIL
 
                     </span>
 
+                    <span class="heritage-tagline">
 
-                    <!-- Facebook -->
-
-                    <span class="footer-social"
-                          title="Facebook — Coming soon">
-
-                        <svg viewBox="0 0 24 24"
-                             aria-hidden="true">
-
-                            <path d="M14 21V13H17L18 9H14V7
-                                     C14 5.5 15 5 17 5H18V2
-                                     H15C11 2 10 4 10 7V9
-                                     H7V13H10V21"/>
-
-                        </svg>
-
-                    </span>
-
-
-                    <!-- Email -->
-
-                    <span class="footer-social"
-                          title="Email — Coming soon">
-
-                        <svg viewBox="0 0 24 24"
-                             aria-hidden="true">
-
-                            <rect x="3" y="5"
-                                  width="18" height="14" rx="2"/>
-
-                            <path d="M3 6L12 13L21 6"/>
-
-                        </svg>
-
-                    </span>
-
-
-                    <!-- Messaging -->
-
-                    <span class="footer-social"
-                          title="Messaging — Coming soon">
-
-                        <svg viewBox="0 0 24 24"
-                             aria-hidden="true">
-
-                            <path d="M21 11.5A9 9 0 0 1 12 21
-                                     A10 10 0 0 1 7 19.5
-                                     L3 21L4.5 17
-                                     A9 9 0 1 1 21 11.5Z"/>
-
-                            <path d="M8 11H16M8 14H13"/>
-
-                        </svg>
+                        A LEGACY IN EVERY THREAD.
 
                     </span>
 
@@ -365,54 +329,563 @@
 
         </div>
 
+    </section>
 
-        <!-- Footer bottom -->
 
-        <div class="footer-bottom footer-reveal">
 
-            <div class="footer-legal">
+    <!-- ========================================
+         PHASE 04 - 360 DEGREE SAREE CATALOGUE
+    ========================================= -->
 
-                <span class="footer-pending">
-                    Privacy Policy
-                </span>
+    <section
+        class="catalogue-section"
+        id="catalogue"
+        aria-labelledby="catalogue-title">
 
-                <span class="footer-pending">
-                    Terms &amp; Conditions
-                </span>
+
+        <!-- SECTION HEADING -->
+
+        <header class="section-heading">
+
+            <p class="section-eyebrow">
+
+                DISCOVER THE WEAVES OF INDIA
+
+            </p>
+
+
+            <h2 id="catalogue-title"
+                class="section-title">
+
+                The Timeless Collection
+
+            </h2>
+
+
+            <div class="section-ornament"
+                 aria-hidden="true">
+
+                <span></span>
+
+                <i></i>
+
+                <span></span>
 
             </div>
 
-            <button type="button"
+
+            <p class="section-description">
+
+                Every weave tells a story.
+                Find the one that tells yours.
+
+            </p>
+
+        </header>
+
+
+        <!-- CATALOGUE CONTENT WRAPPER -->
+
+        <div class="catalogue-wrapper">
+            <!-- LEFT SIDE: CATALOGUE STORY -->
+
+<div class="catalogue-content">
+
+    <p class="catalogue-eyebrow">
+        WOVEN WITH SOUL
+    </p>
+
+    <h3 class="catalogue-heading">
+        More than a saree.
+        <span>A story you wear.</span>
+    </h3>
+
+    <div class="catalogue-divider"></div>
+
+    <p class="catalogue-intro">
+        Every saree is a celebration of identity,
+        artistry and timeless grace.
+    </p>
+
+    <p class="catalogue-paragraph">
+        From the grandeur of Kanjeevaram to the
+        intricate artistry of Banarasi, every weave
+        carries the essence of its origin.
+    </p>
+
+    <p class="catalogue-paragraph">
+        Discover colours that speak, textures that
+        hold memories, and traditions that
+        transcend generations.
+    </p>
+
+    <p class="catalogue-quote">
+        Every drape carries a piece of India.
+    </p>
+
+</div>
+
+
+            <!-- 360 DEGREE CAROUSEL -->
+
+            <div
+                class="catalogue-stage"
+                id="catalogue-stage">
+
+                <div
+                    class="catalogue-orbit"
+                    id="catalogue-orbit">
+
+                    <!-- Saree cards generated by catalogue.js -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================
+         PHASE 05 - NEW ARRIVALS
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 06 - SHOP BY OCCASION
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 07 - ANATOMY OF A SAREE
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 08 - ARTISAN STORY
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 09 - COLOUR ATELIER
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 10 - THUGIL LOOKBOOK
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 11 - THUGIL PROMISE
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 12 - NEWSLETTER
+         Upcoming implementation
+    ========================================= -->
+
+
+
+    <!-- ========================================
+         PHASE 13 - CLOSING HERITAGE STATEMENT
+    ========================================= -->
+
+    <section class="closing-statement"
+             id="closing-statement">
+
+        <div class="closing-content">
+
+
+            <span class="closing-eyebrow">
+
+                THE BEAUTY OF TRADITION
+
+            </span>
+
+
+            <h2>
+
+                Some legacies are meant to be worn.
+
+            </h2>
+
+
+            <p>
+
+                Rooted in tradition. Draped in elegance.
+
+            </p>
+
+
+            <!-- ANIMATED KOLAM DECORATION -->
+
+            <div class="closing-decoration"
+                 aria-hidden="true">
+
+                <span></span>
+
+
+                <svg id="footer-kolam"
+                     viewBox="0 0 400 400">
+
+                    <g id="footer-kolam-dots"></g>
+
+                    <g id="footer-kolam-lines"></g>
+
+                </svg>
+
+
+                <span></span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================
+         PHASE 14 - PROFESSIONAL FOOTER
+    ========================================= -->
+
+    <footer class="site-footer" id="footer">
+
+        <div class="footer-container">
+
+
+            <!-- ========================================
+                 FOOTER BRAND IDENTITY
+            ========================================= -->
+
+            <div class="footer-brand footer-reveal">
+
+                <h2 class="footer-logo">
+
+                    THUGIL
+
+                </h2>
+
+
+                <span class="footer-tamil" lang="ta">
+
+                    துகில்
+
+                </span>
+
+
+                <p class="footer-tagline">
+
+                    A LEGACY IN EVERY THREAD
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ========================================
+                 FOOTER NAVIGATION
+            ========================================= -->
+
+            <div class="footer-grid">
+
+
+                <!-- COLUMN 01 - EXPLORE -->
+
+                <div class="footer-column footer-reveal">
+
+                    <h3>Explore</h3>
+
+                    <a href="./index.html">
+                        Home
+                    </a>
+
+                    <a href="#heritage">
+                        Our Heritage
+                    </a>
+
+                    <a href="#catalogue">
+                        Saree Collections
+                    </a>
+
+                    <a href="#heritage">
+                        Our Story
+                    </a>
+
+                </div>
+
+
+
+                <!-- COLUMN 02 - COLLECTIONS -->
+
+                <div class="footer-column footer-reveal">
+
+                    <h3>Collections</h3>
+
+                    <a href="#catalogue">
+                        Kanjeevaram Silk
+                    </a>
+
+                    <a href="#catalogue">
+                        Banarasi Silk
+                    </a>
+
+                    <a href="#catalogue">
+                        Traditional Weaves
+                    </a>
+
+                    <a href="#catalogue">
+                        Explore All Sarees
+                    </a>
+
+                </div>
+
+
+
+                <!-- COLUMN 03 - CUSTOMER CARE -->
+
+                <div class="footer-column footer-reveal">
+
+                    <h3>Customer Care</h3>
+
+                    <span class="footer-pending">
+                        Contact Us
+                    </span>
+
+                    <span class="footer-pending">
+                        Shipping &amp; Delivery
+                    </span>
+
+                    <span class="footer-pending">
+                        Returns &amp; Exchanges
+                    </span>
+
+                    <span class="footer-pending">
+                        Saree Care Guide
+                    </span>
+
+                </div>
+
+
+
+                <!-- COLUMN 04 - STAY CONNECTED -->
+
+                <div class="footer-column footer-reveal">
+
+                    <h3>Stay Connected</h3>
+
+                    <p>
+
+                        Tamil Nadu, India
+
+                    </p>
+
+                    <p class="footer-description">
+
+                        Celebrating the art of Indian weaving.
+
+                    </p>
+
+
+
+                    <!-- SOCIAL MEDIA ICONS -->
+
+                    <div class="footer-socials">
+
+
+                        <!-- INSTAGRAM -->
+
+                        <span class="footer-social"
+                              title="Instagram — Coming soon">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <rect
+                                    x="3"
+                                    y="3"
+                                    width="18"
+                                    height="18"
+                                    rx="5"/>
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="4"/>
+
+                                <circle
+                                    cx="17.5"
+                                    cy="6.5"
+                                    r="1"/>
+
+                            </svg>
+
+                        </span>
+
+
+
+                        <!-- FACEBOOK -->
+
+                        <span class="footer-social"
+                              title="Facebook — Coming soon">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="M14 21V13H17L18 9H14V7
+                                         C14 5.5 15 5 17 5H18V2
+                                         H15C11 2 10 4 10 7V9
+                                         H7V13H10V21"/>
+
+                            </svg>
+
+                        </span>
+
+
+
+                        <!-- EMAIL -->
+
+                        <span class="footer-social"
+                              title="Email — Coming soon">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="2"/>
+
+                                <path d="M3 6L12 13L21 6"/>
+
+                            </svg>
+
+                        </span>
+
+
+
+                        <!-- MESSAGING -->
+
+                        <span class="footer-social"
+                              title="Messaging — Coming soon">
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="M21 11.5A9 9 0 0 1 12 21
+                                         A10 10 0 0 1 7 19.5
+                                         L3 21L4.5 17
+                                         A9 9 0 1 1 21 11.5Z"/>
+
+                                <path d="M8 11H16M8 14H13"/>
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ========================================
+                 FOOTER BOTTOM
+            ========================================= -->
+
+            <div class="footer-bottom footer-reveal">
+
+
+                <!-- LEGAL LINKS -->
+
+                <div class="footer-legal">
+
+                    <span class="footer-pending">
+
+                        Privacy Policy
+
+                    </span>
+
+                    <span class="footer-pending">
+
+                        Terms &amp; Conditions
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- BACK TO TOP -->
+
+                <button
+                    type="button"
                     class="back-to-top"
                     id="back-to-top">
 
-                Back to top
+                    Back to top
 
-                <span aria-hidden="true">↑</span>
+                    <span aria-hidden="true">
 
-            </button>
+                        ↑
+
+                    </span>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ========================================
+                 COPYRIGHT
+            ========================================= -->
+
+            <div class="footer-copyright">
+
+                <p>
+
+                    &copy; <span id="footer-year">2026</span>
+                    THUGIL. All rights reserved.
+
+                </p>
+
+                <p>
+
+                    Inspired by India. Rooted in Tamil Nadu.
+
+                </p>
+
+            </div>
 
         </div>
 
+    </footer>
 
-        <!-- Copyright -->
-
-        <div class="footer-copyright">
-
-            <p>
-                &copy; <span id="footer-year">2026</span>
-                THUGIL. All rights reserved.
-            </p>
-
-            <p>
-                Inspired by India. Rooted in Tamil Nadu.
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
 
 </body>
+
 </html>

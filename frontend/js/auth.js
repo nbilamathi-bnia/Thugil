@@ -114,101 +114,129 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    /* ========================================
-       4. KOLAM DRAWING ANIMATION
-    ======================================== */
+    
+/* ========================================
+   4. KOLAM DRAWING ANIMATION
+======================================== */
 
-    async function animateKolam() {
+async function animateKolam() {
 
-        if (reducedMotion) {
-            return;
-        }
+    // Animation configuration
+    const KOLAM_DURATION = 3800;
+    const DOT_DURATION = 200;
+    const PATH_OVERLAP = 0.65;
 
-        brand.style.opacity = "0";
-        authPanel.style.opacity = "0";
-        authPanel.inert = true;
+    // Make authentication immediately accessible
+    authPanel.style.opacity = "1";
+    authPanel.inert = false;
+    brand.style.opacity = "1";
 
-        const paths = [
-            ...linesGroup.querySelectorAll("path")
-        ];
-
-        paths.forEach(path => {
-
-            const length = path.getTotalLength();
-
-            path.style.strokeDasharray = length;
-            path.style.strokeDashoffset = length;
-
-        });
-
-        await dotsGroup.animate(
-            [
-                { opacity: 0 },
-                { opacity: 1 }
-            ],
-            {
-                duration: 500,
-                fill: "forwards"
-            }
-        ).finished;
-
-        let delay = 0;
-
-        const animations = paths.map(path => {
-
-            const length = path.getTotalLength();
-
-            const duration = length * 3;
-
-            const animation = path.animate(
-                [
-                    { strokeDashoffset: length },
-                    { strokeDashoffset: 0 }
-                ],
-                {
-                    duration: duration,
-                    delay: delay,
-                    easing: "linear",
-                    fill: "forwards"
-                }
-            );
-
-            delay += duration * 0.65;
-
-            return animation.finished;
-
-        });
-
-        await Promise.all(animations);
-
-        /* Keep all completed lines visible */
-
-        paths.forEach(path => {
-            path.style.strokeDashoffset = "0";
-        });
-
-        brand.style.opacity = "1";
-        brand.classList.add("fade-in");
-
-        authPanel.style.opacity = "1";
-        authPanel.inert = false;
-        authPanel.classList.add("fade-in");
-
+    if (reducedMotion) {
+        return;
     }
 
-    animateKolam().catch(error => {
+    // Reveal login/register immediately
+    authPanel.classList.add("fade-in");
 
-        console.error("Kolam animation error:", error);
+    // Reveal brand simultaneously
+    brand.classList.add("brand-dissolve");
 
-        linesGroup.querySelectorAll("path").forEach(path => {
-            path.style.strokeDashoffset = "0";
-        });
+    const paths = [
+        ...linesGroup.querySelectorAll("path")
+    ];
 
-        brand.style.opacity = "1";
-        authPanel.style.opacity = "1";
-        authPanel.inert = false;
+    const lengths = paths.map(path =>
+        path.getTotalLength()
+    );
+
+    // Prepare kolam strokes
+    paths.forEach((path, index) => {
+
+        path.style.strokeDasharray = lengths[index];
+        path.style.strokeDashoffset = lengths[index];
 
     });
+
+    // Quickly reveal kolam dots
+    await dotsGroup.animate(
+        [
+            { opacity: 0 },
+            { opacity: 1 }
+        ],
+        {
+            duration: DOT_DURATION,
+            easing: "ease-out",
+            fill: "forwards"
+        }
+    ).finished;
+
+    // Normalize drawing speed to a fixed duration
+    let totalWeight = 0;
+    let offsetWeight = 0;
+
+    lengths.forEach(length => {
+
+        totalWeight = Math.max(
+            totalWeight,
+            offsetWeight + length
+        );
+
+        offsetWeight += length * PATH_OVERLAP;
+
+    });
+
+    const speed = KOLAM_DURATION / (totalWeight || 1);
+
+    let delay = 0;
+
+    const animations = paths.map((path, index) => {
+
+        const length = lengths[index];
+        const duration = length * speed;
+
+        const animation = path.animate(
+            [
+                { strokeDashoffset: length },
+                { strokeDashoffset: 0 }
+            ],
+            {
+                duration: duration,
+                delay: delay,
+                easing: "linear",
+                fill: "forwards"
+            }
+        );
+
+        delay += duration * PATH_OVERLAP;
+
+        return animation.finished;
+
+    });
+
+    await Promise.all(animations);
+
+    // Preserve completed kolam
+    paths.forEach(path => {
+        path.style.strokeDashoffset = "0";
+    });
+
+}
+
+animateKolam().catch(error => {
+
+    console.error("Kolam animation error:", error);
+
+    linesGroup.querySelectorAll("path").forEach(path => {
+        path.style.strokeDashoffset = "0";
+    });
+
+    dotsGroup.style.opacity = "1";
+    brand.style.opacity = "1";
+    authPanel.style.opacity = "1";
+    authPanel.inert = false;
+
+});
+
 
     /* ========================================
        5. LOGIN / REGISTRATION SWITCH
