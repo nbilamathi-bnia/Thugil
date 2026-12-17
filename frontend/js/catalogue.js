@@ -133,6 +133,24 @@ contentElements.forEach((element, index) => {
     let animationId = null;
     let isVisible = false;
 
+/* ========================================
+   MANUAL CATALOGUE NAVIGATION
+======================================== */
+
+const previousButton =
+    document.getElementById("catalogue-prev");
+
+const nextButton =
+    document.getElementById("catalogue-next");
+
+let isManualAnimating = false;
+
+let manualStartRotation = 0;
+let manualTargetRotation = 0;
+let manualElapsedTime = 0;
+
+let rotationOffset = 0;
+
     /* ========================================
        2. LOAD SAREE IMAGES
     ======================================== */
@@ -153,10 +171,24 @@ contentElements.forEach((element, index) => {
 
         categories.forEach(category => {
 
-            const card = document.createElement("div");
+            const card = document.createElement("a");
 
-            card.className = "catalogue-card";
-            card.dataset.category = category.id;
+card.className = "catalogue-card";
+card.dataset.category = category.id;
+
+/* Purchasing page navigation */
+
+card.href =
+    `./purchase.html?collection=${encodeURIComponent(category.id)}`;
+
+card.setAttribute(
+    "aria-label",
+    `Explore ${category.name} collection`
+);
+
+card.style.textDecoration = "none";
+card.style.color = "inherit";
+card.style.cursor = "pointer";
 
             const image = document.createElement("img");
 
@@ -348,13 +380,64 @@ function renderCatalogue() {
 
         /* Prevent interaction with rear images */
 
-        card.style.pointerEvents =
-            depth > 0.65 ? "auto" : "none";
+const isInteractive = depth > 0.65;
+
+card.style.pointerEvents =
+    isInteractive ? "auto" : "none";
+
+card.tabIndex = isInteractive ? 0 : -1;
 
     });
 
 }
 
+/* ========================================
+   MANUAL ROTATION FUNCTION
+======================================== */
+
+function rotateCatalogue(direction) {
+
+    if (isManualAnimating || cards.length < 2) {
+        return;
+    }
+
+    const angleStep =
+        (Math.PI * 2) / cards.length;
+
+    const currentIndex =
+        Math.round(-rotation / angleStep);
+
+    const targetIndex =
+        currentIndex + direction;
+
+    manualStartRotation = rotation;
+
+    manualTargetRotation =
+        -targetIndex * angleStep;
+
+    manualElapsedTime = 0;
+
+    /* Support reduced motion preferences */
+
+    if (reducedMotion) {
+
+        rotation = manualTargetRotation;
+
+        rotationOffset = rotation;
+
+        elapsedTime = 0;
+
+        renderCatalogue();
+
+        return;
+
+    }
+
+    isManualAnimating = true;
+
+    startAnimation();
+
+}
 
     /* ========================================
        6. ANIMATION ENGINE
@@ -423,6 +506,122 @@ function renderCatalogue() {
         );
     }
 
+function animate(currentTime) {
+
+    if (
+        !isVisible ||
+        reducedMotion ||
+        document.hidden
+    ) {
+        animationId = null;
+        lastTime = null;
+        return;
+    }
+
+    if (lastTime === null) {
+        lastTime = currentTime;
+    }
+
+    const deltaTime = Math.min(
+        currentTime - lastTime,
+        50
+    );
+
+    lastTime = currentTime;
+
+
+    /* ====================================
+       MANUAL ROTATION
+    ==================================== */
+
+    if (isManualAnimating) {
+
+        manualElapsedTime += deltaTime;
+
+        const progress = Math.min(
+            manualElapsedTime / 650,
+            1
+        );
+
+        const easedProgress =
+            smootherstep(progress);
+
+        rotation =
+            manualStartRotation +
+            (
+                manualTargetRotation -
+                manualStartRotation
+            ) * easedProgress;
+
+        if (progress >= 1) {
+
+            rotation =
+                manualTargetRotation % (Math.PI * 2);
+
+            rotationOffset = rotation;
+
+            elapsedTime = 0;
+
+            isManualAnimating = false;
+
+        }
+
+        renderCatalogue();
+
+        animationId =
+            requestAnimationFrame(animate);
+
+        return;
+
+    }
+
+
+    /* ====================================
+       AUTOMATIC ROTATION
+    ==================================== */
+
+    elapsedTime += deltaTime;
+
+    const cycleDuration =
+        CONFIG.holdDuration +
+        CONFIG.transitionDuration;
+
+    const completedCycles = Math.floor(
+        elapsedTime / cycleDuration
+    );
+
+    const cycleTime =
+        elapsedTime % cycleDuration;
+
+    const progress = Math.max(
+        0,
+        Math.min(
+            1,
+            (cycleTime - CONFIG.holdDuration) /
+            CONFIG.transitionDuration
+        )
+    );
+
+    const easedProgress =
+        smootherstep(progress);
+
+    const angleStep =
+        (Math.PI * 2) / cards.length;
+
+    rotation =
+        rotationOffset -
+        (completedCycles + easedProgress) *
+        angleStep;
+
+    rotation %= Math.PI * 2;
+
+    renderCatalogue();
+
+    animationId =
+        requestAnimationFrame(animate);
+
+}
+
     /* ========================================
        7. START AND STOP ANIMATION
     ======================================== */
@@ -455,6 +654,32 @@ function renderCatalogue() {
         animationId = null;
         lastTime = null;
     }
+
+    /* ========================================
+   CATALOGUE NAVIGATION EVENTS
+======================================== */
+
+if (previousButton) {
+
+    previousButton.addEventListener(
+        "click",
+        () => {
+            rotateCatalogue(-1);
+        }
+    );
+
+}
+
+if (nextButton) {
+
+    nextButton.addEventListener(
+        "click",
+        () => {
+            rotateCatalogue(1);
+        }
+    );
+
+}
 
     /* ========================================
        8. INITIALIZE CATALOGUE

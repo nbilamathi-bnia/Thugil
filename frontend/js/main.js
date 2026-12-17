@@ -66,6 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
 const isMainPage =
     document.body.classList.contains("entrance-page");
 
+const isPurchasePage =
+    document.body.classList.contains("purchase-page");
+
 const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
@@ -83,10 +86,13 @@ if (prefersReducedMotion) {
 
 }
 
-if (shouldAnimate !== "true" && !isMainPage) return;
-    sessionStorage.removeItem(
-        "thugil-page-transition"
-    );
+if (
+    shouldAnimate !== "true" &&
+    !isMainPage &&
+    !isPurchasePage
+) {
+    return;
+}
 
     const overlay =
     document.getElementById("initial-page-overlay")
@@ -252,5 +258,46 @@ window.addEventListener("pageshow", event => {
         });
 
     });
+
+});
+/* ========================================
+   THUGIL - Purchasing Page Navigation
+======================================== */
+
+document.addEventListener("click", event => {
+
+    const link = event.target.closest(
+        ".catalogue-card, .purchase-page .site-header a"
+    );
+
+    if (!link || event.defaultPrevented) return;
+
+    /* Preserve standard browser link behaviour */
+
+    if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+    ) {
+        return;
+    }
+
+    /* Retrieve the destination */
+
+    const destination = link.getAttribute("href");
+
+    if (!destination || destination.startsWith("#")) {
+        return;
+    }
+
+    /* Prevent immediate navigation */
+
+    event.preventDefault();
+
+    /* Reuse the existing cinematic transition */
+
+    navigateWithTransition(destination);
 
 });
